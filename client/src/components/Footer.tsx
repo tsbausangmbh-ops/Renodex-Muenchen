@@ -212,6 +212,7 @@ export default function Footer({ phoneNumber, ohneTelefon = false }: FooterProps
           <span>&copy; {currentYear} Renodex</span>
           <a href="/impressum" className="hover:text-white leading-5" data-testid="link-impressum">Impressum</a>
           <a href="/agb" className="hover:text-white leading-5" data-testid="link-agb">AGB</a>
+          <a href="/widerruf" className="hover:text-white leading-5" data-testid="link-widerruf">Widerruf</a>
           <a href="/datenschutz" className="hover:text-white leading-5" data-testid="link-datenschutz">Datenschutz</a>
           <a href="/cookie" className="hover:text-white leading-5" data-testid="link-cookie">Cookie-Einstellungen</a>
           <a href="/barrierefreiheit" className="hover:text-white leading-5" data-testid="link-barrierefreiheit">Barrierefreiheit</a>

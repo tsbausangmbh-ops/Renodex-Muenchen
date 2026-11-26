@@ -576,6 +576,7 @@ export function generateSSRContent(content: PageContent): string {
   html += `<span>© 2026 Renodex</span>`;
   html += `<a href="/impressum" style="color:#71717a;text-decoration:none;">Impressum</a>`;
   html += `<a href="/agb" style="color:#71717a;text-decoration:none;">AGB</a>`;
+  html += `<a href="/widerruf" style="color:#71717a;text-decoration:none;">Widerruf</a>`;
   html += `<a href="/datenschutz" style="color:#71717a;text-decoration:none;">Datenschutz</a>`;
   html += `<a href="/cookie" style="color:#71717a;text-decoration:none;">Cookie-Einstellungen</a>`;
   html += `<a href="/barrierefreiheit" style="color:#71717a;text-decoration:none;">Barrierefreiheit</a>`;

@@ -36,6 +36,7 @@ const navLinks = [
     { label: "Datenschutz", href: "/datenschutz" },
     { label: "EU AI Act", href: "/eu-ai-act" },
     { label: "AGB", href: "/agb" },
+    { label: "Widerruf", href: "/widerruf" },
     { label: "Cookie-Einstellungen", href: "/cookie" },
     { label: "Barrierefreiheit", href: "/barrierefreiheit" },
   ]},

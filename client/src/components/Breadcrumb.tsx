@@ -80,6 +80,7 @@ export const SERVICE_BREADCRUMBS: Record<string, BreadcrumbItem[]> = {
   "/eu-ai-act": [{ label: "Rechtliches" }, { label: "EU AI Act" }],
   "/datenschutz": [{ label: "Rechtliches" }, { label: "Datenschutz" }],
   "/agb": [{ label: "Rechtliches" }, { label: "AGB" }],
+  "/widerruf": [{ label: "Rechtliches" }, { label: "Widerrufsbelehrung" }],
   "/cookie": [{ label: "Rechtliches" }, { label: "Cookie-Richtlinie" }],
   "/barrierefreiheit": [{ label: "Rechtliches" }, { label: "Barrierefreiheit" }],
 };

@@ -423,6 +423,7 @@ function generateBreadcrumbSchema(path: string): object {
     "/impressum": "Impressum",
     "/datenschutz": "Datenschutz",
     "/agb": "AGB",
+    "/widerruf": "Widerrufsbelehrung",
     "/cookie": "Cookie-Einstellungen",
     "/barrierefreiheit": "Barrierefreiheit",
     "/eu-ai-act": "EU AI Act"
@@ -674,6 +675,12 @@ const mainPages: Record<string, PageSEO> = {
     title: "AGB – Allgemeine Geschäftsbedingungen | Renodex",
     description: "Allgemeine Geschäftsbedingungen der Renodex für Komplettsanierung und Renovierung von Haus und Wohnung in München und Umgebung.",
     canonical: `${BASE_URL}/agb`,
+    noindex: true
+  },
+  "/widerruf": {
+    title: "Widerrufsbelehrung | Renodex",
+    description: "Widerrufsbelehrung der Renodex für Verbraucher bei Verträgen über Sanierung und Renovierung von Haus und Wohnung in München.",
+    canonical: `${BASE_URL}/widerruf`,
     noindex: true
   },
   "/eu-ai-act": {

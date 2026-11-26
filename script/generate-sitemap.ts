@@ -28,6 +28,7 @@ const STATIC_ROUTES: { path: string; priority: string; changefreq: string }[] = 
   { path: "/impressum", priority: "0.3", changefreq: "yearly" },
   { path: "/datenschutz", priority: "0.3", changefreq: "yearly" },
   { path: "/agb", priority: "0.3", changefreq: "yearly" },
+  { path: "/widerruf", priority: "0.3", changefreq: "yearly" },
   { path: "/cookie", priority: "0.3", changefreq: "yearly" },
   { path: "/barrierefreiheit", priority: "0.3", changefreq: "yearly" },
   { path: "/eu-ai-act", priority: "0.3", changefreq: "yearly" },

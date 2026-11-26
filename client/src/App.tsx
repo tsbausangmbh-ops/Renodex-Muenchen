@@ -17,6 +17,7 @@ const Kontakt = lazy(() => import("@/pages/kontakt"));
 const Impressum = lazy(() => import("@/pages/impressum"));
 const Datenschutz = lazy(() => import("@/pages/datenschutz"));
 const AGB = lazy(() => import("@/pages/agb"));
+const Widerruf = lazy(() => import("@/pages/widerruf"));
 const EuAiAct = lazy(() => import("@/pages/eu-ai-act"));
 const Ratgeber = lazy(() => import("@/pages/ratgeber"));
 const CookiePage = lazy(() => import("@/pages/cookie"));
@@ -55,6 +56,7 @@ function Router() {
         <Route path="/impressum" component={Impressum} />
         <Route path="/datenschutz" component={Datenschutz} />
         <Route path="/agb" component={AGB} />
+        <Route path="/widerruf" component={Widerruf} />
         <Route path="/eu-ai-act" component={EuAiAct} />
         <Route path="/cookie" component={CookiePage} />
         <Route path="/ueber-uns" component={UeberUns} />
