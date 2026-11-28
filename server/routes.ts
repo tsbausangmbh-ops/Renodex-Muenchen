@@ -16,8 +16,7 @@ function kundenAnrede(anrede: unknown, vorname: unknown, nachname: unknown): str
   const n = String(nachname || "").trim();
   if (anrede === "Frau" && n) return `Sehr geehrte Frau ${n},`;
   if (anrede === "Herr" && n) return `Sehr geehrter Herr ${n},`;
-  const voll = `${v} ${n}`.trim();
-  return voll ? `Guten Tag ${voll},` : "Guten Tag,";
+  return "Sehr geehrte Damen und Herren,";
 }
 
 // HTML-Fassung der Kunden-Mail: dieselben Absätze wie im Text, darunter die Firmensignatur mit Logo.
