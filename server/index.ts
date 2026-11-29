@@ -76,7 +76,9 @@ app.use(async (req, res, next) => {
       // umgezogen (Code jetzt in Git: github.com/tsbausangmbh-ops/prerender-v2).
       const prerenderUrl = "http://" + (process.env.PRERENDER_HOST || "187.127.70.129:3033") + "/render?url=https://renodex.de" + req.originalUrl;
       const controller = new AbortController();
-      const timeout = setTimeout(() => controller.abort(), 3000);
+      // 29.11.2026 (Nr. 2763): Renderdauer gemessen Median rund 5 s, höchstens 13,8 s. Mit 3 s bekam jeder Crawler
+      // bei leerem Zwischenspeicher 503; 20 s liegen unter dem Gesamtdeckel des Prerender-Dienstes (32 s).
+      const timeout = setTimeout(() => controller.abort(), 20000);
       // 18.10.2026 (Ziel 920, Muster Ziel 912): `redirect: "manual"`. fetch() folgte bisher
       // der 301 des Prerenders und lieferte die Zielseite mit 200 unter der alten Adresse aus.
       // Browser bekamen 301, Googlebot 200. Jetzt geht jede Weiterleitung samt Ziel an den Bot.
