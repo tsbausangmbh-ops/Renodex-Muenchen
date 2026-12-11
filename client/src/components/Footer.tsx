@@ -119,6 +119,10 @@ export default function Footer({ phoneNumber, ohneTelefon = false }: FooterProps
                 <MapPin className="w-3.5 h-3.5 flex-shrink-0" aria-hidden="true" />
                 {FIRMA_ADRESSE}
               </div>
+              {/* Ziel 2920 (11.12.2026): belegtes Facebook-Profil der Marke */}
+              <a href="https://www.facebook.com/profile.php?id=61594976524870" target="_blank" rel="noopener" className="flex items-center gap-1.5 text-[#b5b5bd] hover:text-white text-sm leading-6" aria-label="Renodex auf Facebook" data-testid="link-footer-facebook">
+                Facebook
+              </a>
             </address>
           </div>
 

@@ -16,7 +16,7 @@ const PHONE_NUMBER = "+49 89 381684766";
 
 export default function Widerruf() {
   useSEO({
-    title: "Widerrufsbelehrung | Renodex",
+    title: "Widerrufsbelehrung | Renodex München",
     description: "Widerrufsbelehrung der Renodex für Verbraucher bei Verträgen über Sanierung und Renovierung von Haus und Wohnung in München.",
     canonical: "https://renodex.de/widerruf"
   });

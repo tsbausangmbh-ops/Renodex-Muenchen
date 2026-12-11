@@ -144,9 +144,10 @@ const COMPANY_SCHEMA = {
     { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Saturday"], "opens": "10:00", "closes": "14:00" }
   ],
   "sameAs": [
+    "https://www.facebook.com/profile.php?id=61594976524870",
     "https://www.facebook.com/Renodex",
     "https://www.instagram.com/renodex_muenchen",
-    "https://www.provenexpert.com/renodex-gmbh"
+    "https://www.provenexpert.com/renodex-muenchen"
   ],
   "slogan": "Ihr Partnernetzwerk aus Fachfirmen in München",
   "knowsAbout": ["Komplettsanierung", "Altbausanierung", "Modernisierung", "Haussanierung", "Wohnungssanierung", "Renovierung", "Badsanierung", "Bodenverlegung", "Malerarbeiten", "Elektroinstallation", "Sanitärinstallation", "Heizungsinstallation", "Wärmepumpe", "Photovoltaik", "Energetische Sanierung", "KfW-Förderung", "Innenausbau", "Umbau", "Trockenbau", "Fliesenarbeiten", "Parkettboden", "Vinylboden", "Mauerwerksabdichtung", "Asbestsanierung", "Türen Einbau und Austausch"]
@@ -678,7 +679,7 @@ const mainPages: Record<string, PageSEO> = {
     noindex: true
   },
   "/widerruf": {
-    title: "Widerrufsbelehrung | Renodex",
+    title: "Widerrufsbelehrung | Renodex München",
     description: "Widerrufsbelehrung der Renodex für Verbraucher bei Verträgen über Sanierung und Renovierung von Haus und Wohnung in München.",
     canonical: `${BASE_URL}/widerruf`,
     noindex: true
