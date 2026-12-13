@@ -56,8 +56,8 @@ export default function Footer({ phoneNumber, ohneTelefon = false }: FooterProps
   const [pfad] = useLocation();
 
   return (
-    <footer className="bg-zinc-900 text-white py-4" data-testid="footer-main" role="contentinfo">
-      <div className="max-w-7xl mx-auto px-4 pb-4 flex justify-center">
+    <footer className="bg-zinc-900 text-white py-3" data-testid="footer-main" role="contentinfo">
+      <div className="max-w-7xl mx-auto px-4 pb-3 flex justify-center">
         <a
           href={`mailto:info@renodex.de?subject=${mailBetreff(pfad)}`}
           className="inline-flex items-center gap-2 min-h-11 px-5 rounded-md bg-primary text-white text-sm font-bold"
@@ -67,9 +67,9 @@ export default function Footer({ phoneNumber, ohneTelefon = false }: FooterProps
           Weitere Fragen? Direkt per E-Mail
         </a>
       </div>
-      <div className="h-1 bg-primary mb-3" />
+      <div className="h-1 bg-primary mb-2" />
       <div className="max-w-7xl mx-auto px-4">
-        <div className="grid grid-cols-2 lg:grid-cols-5 gap-x-4 gap-y-2 mb-3">
+        <div className="grid grid-cols-2 lg:grid-cols-6 gap-x-4 gap-y-2 mb-2">
           <div className="col-span-2 lg:col-span-1">
             <a href="/" className="flex items-center gap-2 mb-2 hover:opacity-90 transition-opacity" aria-label="Renodex - Zur Startseite">
               <div className="h-8 w-10 rounded-md overflow-hidden bg-white flex items-center justify-center p-0.5">
@@ -93,11 +93,11 @@ export default function Footer({ phoneNumber, ohneTelefon = false }: FooterProps
             </p>
           </div>
 
-          <div className="col-span-2 lg:col-span-2">
+          <div className="col-span-2 lg:col-span-3">
             <h3 className="font-semibold text-xs mb-1.5 text-white uppercase tracking-wide" id="footer-nav-heading">Leistungen</h3>
-            <nav className="grid grid-cols-2 gap-x-3 gap-y-0" aria-labelledby="footer-nav-heading">
+            <nav className="grid grid-cols-2 sm:grid-cols-3 gap-x-3 gap-y-0" aria-labelledby="footer-nav-heading">
               {FOOTER_LEISTUNGEN.map((l) => (
-                <a key={l.href} href={l.href} className="text-[#b5b5bd] hover:text-white text-sm leading-6" data-testid={`link-footer-${l.href.split("/").pop()}`}>{l.text}</a>
+                <a key={l.href} href={l.href} className="text-[#b5b5bd] hover:text-white text-xs leading-6" data-testid={`link-footer-${l.href.split("/").pop()}`}>{l.text}</a>
               ))}
             </nav>
           </div>
@@ -142,9 +142,11 @@ export default function Footer({ phoneNumber, ohneTelefon = false }: FooterProps
           </div>
         </div>
 
-        <div className="border-t border-zinc-700 pt-2 mb-2">
-          <h3 className="font-semibold text-xs mb-1 text-white text-center uppercase tracking-wide">Renodex in München</h3>
-          <nav className="flex flex-wrap justify-center gap-x-2.5 gap-y-0.5 text-xs text-white/80" aria-label="München Stadtteile">
+        <details className="border-t border-zinc-700">
+          <summary className="min-h-11 py-3.5 text-center cursor-pointer">
+          <h3 className="inline font-semibold text-xs text-white uppercase tracking-wide">Renodex in München</h3>
+          </summary>
+          <nav className="flex flex-wrap justify-center gap-x-2.5 gap-y-0.5 text-xs text-white/80 pb-2" aria-label="München Stadtteile">
             <a href="/bezirk/allach" className="hover:text-white leading-5" data-testid="link-district-allach">Allach</a>
             <a href="/bezirk/aubing" className="hover:text-white leading-5" data-testid="link-district-aubing">Aubing</a>
             <a href="/bezirk/berg-am-laim" className="hover:text-white leading-5" data-testid="link-district-berg-am-laim">Berg am Laim</a>
@@ -172,11 +174,13 @@ export default function Footer({ phoneNumber, ohneTelefon = false }: FooterProps
             <a href="/bezirk/riem" className="hover:text-white leading-5" data-testid="link-district-riem">Riem</a>
             <a href="/bezirk/untermenzing" className="hover:text-white leading-5" data-testid="link-district-untermenzing">Untermenzing</a>
           </nav>
-        </div>
+        </details>
 
-        <div className="border-t border-zinc-700 pt-2 mb-2">
-          <h3 className="font-semibold text-xs mb-1 text-white text-center uppercase tracking-wide">Münchner Umland</h3>
-          <nav className="flex flex-wrap justify-center gap-x-2.5 gap-y-0.5 text-xs text-white/80" aria-label="München Umland">
+        <details className="border-t border-zinc-700">
+          <summary className="min-h-11 py-3.5 text-center cursor-pointer">
+          <h3 className="inline font-semibold text-xs text-white uppercase tracking-wide">Münchner Umland</h3>
+          </summary>
+          <nav className="flex flex-wrap justify-center gap-x-2.5 gap-y-0.5 text-xs text-white/80 pb-2" aria-label="München Umland">
             <a href="/bezirk/garching" className="hover:text-white leading-5" data-testid="link-district-garching">Garching</a>
             <a href="/bezirk/germering" className="hover:text-white leading-5" data-testid="link-district-germering">Germering</a>
             <a href="/bezirk/ottobrunn" className="hover:text-white leading-5" data-testid="link-district-ottobrunn">Ottobrunn</a>
@@ -200,16 +204,18 @@ export default function Footer({ phoneNumber, ohneTelefon = false }: FooterProps
             <a href="/bezirk/putzbrunn" className="hover:text-white leading-5" data-testid="link-district-putzbrunn">Putzbrunn</a>
             <a href="/bezirk/dachau" className="hover:text-white leading-5" data-testid="link-district-dachau">Dachau</a>
           </nav>
-        </div>
+        </details>
 
-        <div className="border-t border-zinc-700 pt-2 mb-2">
-          <h3 className="font-semibold text-xs mb-1 text-white text-center uppercase tracking-wide" id="footer-ratgeber-heading">Ratgeber und Service</h3>
-          <nav className="flex flex-wrap justify-center gap-x-2.5 gap-y-0.5 text-xs text-white/80" aria-labelledby="footer-ratgeber-heading">
+        <details className="border-t border-zinc-700">
+          <summary className="min-h-11 py-3.5 text-center cursor-pointer">
+          <h3 className="inline font-semibold text-xs text-white uppercase tracking-wide" id="footer-ratgeber-heading">Ratgeber und Service</h3>
+          </summary>
+          <nav className="flex flex-wrap justify-center gap-x-2.5 gap-y-0.5 text-xs text-white/80 pb-2" aria-labelledby="footer-ratgeber-heading">
             {FOOTER_RATGEBER.map((l) => (
               <a key={l.href} href={l.href} className="hover:text-white leading-5" data-testid={`link-footer-${l.href.slice(1)}`}>{l.text}</a>
             ))}
           </nav>
-        </div>
+        </details>
 
         <div className="border-t border-zinc-700 pt-2 text-center text-xs text-[#b5b5bd]" data-testid="hinweis-koordination">
           Alle meisterpflichtigen Gewerke führen eingetragene Fachfirmen aus. Renodex übernimmt die Koordination.
@@ -224,10 +230,10 @@ export default function Footer({ phoneNumber, ohneTelefon = false }: FooterProps
           <a href="/barrierefreiheit" className="hover:text-white leading-5" data-testid="link-barrierefreiheit">Barrierefreiheit</a>
           <a href="/eu-ai-act" className="hover:text-white leading-5" data-testid="link-eu-ai-act">EU AI Act</a>
         </div>
-        <div className="mt-1.5 text-center text-xs text-zinc-400">
+        <div className="mt-1 text-center text-xs text-zinc-400">
           Webdesign powered by <a href="https://extrucon.de" target="_blank" rel="noopener noreferrer" className="hover:text-[#b5b5bd] transition-colors" data-testid="link-extrucon">ExtruCon</a> & <a href="https://kshwmont.com" target="_blank" rel="noopener noreferrer" className="hover:text-[#b5b5bd] transition-colors" data-testid="link-kshwmont">KSHWmont d.o.o.</a>
         </div>
-        <div className="mt-1.5 pt-1.5 border-t border-zinc-800 text-center text-xs text-zinc-400" data-testid="hinweis-ki-bilder">
+        <div className="mt-1 pt-1 border-t border-zinc-800 text-center text-xs text-zinc-400" data-testid="hinweis-ki-bilder">
           Einzelne Bilder auf dieser Website wurden mit KI erzeugt (Art. 50 EU AI Act). Details: <a href="/eu-ai-act" className="text-zinc-300 hover:text-white transition-colors underline">EU AI Act</a>.
         </div>
       </div>
