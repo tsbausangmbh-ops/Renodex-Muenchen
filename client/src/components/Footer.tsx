@@ -123,6 +123,9 @@ export default function Footer({ phoneNumber, ohneTelefon = false }: FooterProps
               <a href="https://www.facebook.com/profile.php?id=61594976524870" target="_blank" rel="noopener" className="flex items-center gap-1.5 text-[#b5b5bd] hover:text-white text-sm leading-6" aria-label="Renodex auf Facebook" data-testid="link-footer-facebook">
                 Facebook
               </a>
+              <a href="https://www.provenexpert.com/de-de/renodex-muenchen/" target="_blank" rel="noopener" className="flex items-center gap-1.5 text-[#b5b5bd] hover:text-white text-sm leading-6" aria-label="Renodex auf ProvenExpert" data-testid="link-footer-provenexpert">
+                ProvenExpert
+              </a>
             </address>
           </div>
 

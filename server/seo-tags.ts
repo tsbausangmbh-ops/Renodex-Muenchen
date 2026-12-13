@@ -145,9 +145,7 @@ const COMPANY_SCHEMA = {
   ],
   "sameAs": [
     "https://www.facebook.com/profile.php?id=61594976524870",
-    "https://www.facebook.com/Renodex",
-    "https://www.instagram.com/renodex_muenchen",
-    "https://www.provenexpert.com/renodex-muenchen"
+    "https://www.provenexpert.com/de-de/renodex-muenchen/"
   ],
   "slogan": "Ihr Partnernetzwerk aus Fachfirmen in München",
   "knowsAbout": ["Komplettsanierung", "Altbausanierung", "Modernisierung", "Haussanierung", "Wohnungssanierung", "Renovierung", "Badsanierung", "Bodenverlegung", "Malerarbeiten", "Elektroinstallation", "Sanitärinstallation", "Heizungsinstallation", "Wärmepumpe", "Photovoltaik", "Energetische Sanierung", "KfW-Förderung", "Innenausbau", "Umbau", "Trockenbau", "Fliesenarbeiten", "Parkettboden", "Vinylboden", "Mauerwerksabdichtung", "Asbestsanierung", "Türen Einbau und Austausch"]
