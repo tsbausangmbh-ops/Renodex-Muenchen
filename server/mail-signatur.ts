@@ -1,6 +1,6 @@
 // ⛔ ERZEUGT von /root/projekte/webseiten/mail_signatur_erzeugen.py aus email/mail_entwurf.py
 // (FIRMEN_SIGNATUR["renodex"]). Nicht von Hand ändern: Anschrift, Telefon und Pflichtangaben stehen nur
-// dort. Stand der Quelle: 32c1a12bbe8e
+// dort. Stand der Quelle: 181a14c6921d
 import fs from "fs";
 import path from "path";
 
@@ -12,7 +12,7 @@ export const SIGNATUR = {
   ],
   "firma": "Renodex München",
   "adresse": [
-    "Renodex UG",
+    "Renodex UG (haftungsbeschränkt)",
     "Tal 44",
     "80331 München"
   ],
@@ -21,7 +21,6 @@ export const SIGNATUR = {
   "web": "https://renodex.de",
   "datenschutz": "https://renodex.de/datenschutz",
   "pflichtangaben": [
-    "Firma: Renodex UG (haftungsbeschränkt)",
     "Zuständiges Amtsgericht: München",
     "Sitz der Gesellschaft: München",
     "Geschäftsführer: Robert-Daniel Bucur",
