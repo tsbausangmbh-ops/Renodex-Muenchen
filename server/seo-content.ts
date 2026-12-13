@@ -131,8 +131,8 @@ const mainPagesContent: Record<string, PageContent> = {
     ],
     faq: [
       {
-        question: "Was umfasst eine Komplettsanierung von Haus oder Wohnung?",
-        answer: "Eine Komplettsanierung durch Renodex umfasst je nach Bedarf Sanitär, Heizung, Elektro, Wärmepumpe, Photovoltaik, Bodenverlegung sowie Malerarbeiten – koordiniert aus einer Hand, statt mit mehreren einzelnen Handwerksbetrieben."
+        question: "Welche Arbeiten übernimmt Renodex?",
+        answer: "Sanitär, Heizung, Elektro und Modernisierung, dazu Badsanierung, Wärmepumpe und Photovoltaik. Von der kleinen Reparatur bis zur Komplettmodernisierung: Sie schildern Ihr Problem einmal, wir koordinieren die passenden Fachfirmen. Sie können einzelne Gewerke beauftragen oder alles zusammen."
       },
       {
         question: "Warum ein Partnernetzwerk statt ein einzelner Betrieb?",
@@ -508,7 +508,7 @@ export function generateSSRContent(content: PageContent): string {
   html += `<a href="/" style="display:flex;align-items:center;gap:10px;text-decoration:none;">`;
   html += `<img src="/renodex-logo.png" alt="Renodex München" style="height:40px;width:auto;border-radius:4px;" width="40" height="40" />`;
   html += `<div><span style="display:block;font-size:0.875rem;font-weight:700;color:#111827;line-height:1.25;">Renodex</span>`;
-  html += `<span style="display:block;font-size:0.75rem;color:#c2410c;font-weight:500;line-height:1.25;">Sanierung München</span></div></a>`;
+  html += `<span style="display:block;font-size:0.75rem;color:#c2410c;font-weight:500;line-height:1.25;">Sanitär · Elektro</span></div></a>`;
   html += `<div style="display:flex;align-items:center;gap:4px;font-size:0.875rem;">`;
   html += `<a href="/" style="padding:8px 12px;border-radius:6px;color:#1f2937;text-decoration:none;">Home</a>`;
   html += `<a href="/leistungen" style="padding:8px 12px;border-radius:6px;color:#1f2937;text-decoration:none;">Leistungen</a>`;
@@ -570,17 +570,18 @@ export function generateSSRContent(content: PageContent): string {
   html += `<div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;">`;
   html += `<img src="/renodex-logo.png" alt="Renodex Logo" style="height:28px;background:#fff;border-radius:4px;padding:2px;" width="36" height="28" />`;
   html += `<div><div style="font-weight:700;font-size:0.85rem;line-height:1.1;">Renodex</div>`;
-  html += `<div style="font-size:0.7rem;color:#c2410c;font-weight:500;line-height:1.1;">Sanierung München</div></div></div>`;
-  html += `<p style="color:#a1a1aa;font-size:0.7rem;line-height:1.4;margin:0;">Komplettsanierung von Haus und Wohnung aus einer Hand. Partnernetzwerk aus Fachfirmen.</p>`;
+  html += `<div style="font-size:0.7rem;color:#c2410c;font-weight:500;line-height:1.1;">Sanitär · Heizung · Elektro</div></div></div>`;
+  html += `<p style="color:#a1a1aa;font-size:0.7rem;line-height:1.4;margin:0;">Sanitär, Heizung, Elektro und Modernisierung in München. Partnernetzwerk aus Fachfirmen.</p>`;
   html += `</div>`;
 
   html += `<div style="grid-column:span 2;">`;
   html += `<p style="font-size:0.7rem;font-weight:600;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:6px;">Leistungen</p>`;
   html += `<div style="display:grid;grid-template-columns:1fr 1fr;gap:2px 12px;">`;
   const footerLinks = [
-    { href: '/leistungen', text: 'Komplettsanierung München' }, { href: '/leistungen/haussanierung', text: 'Haussanierung' },
-    { href: '/leistungen/wohnungssanierung', text: 'Wohnungssanierung' }, { href: '/ratgeber', text: 'Ratgeber' },
-    { href: '/leistungen/badsanierung', text: 'Badsanierung' }, { href: '/ueber-uns', text: 'Über uns' },
+    { href: '/leistungen', text: 'Alle Leistungen' }, { href: '/leistungen/sanitaer', text: 'Sanitär' },
+    { href: '/leistungen/heizung', text: 'Heizung' }, { href: '/leistungen/elektroinstallation', text: 'Elektroinstallation' },
+    { href: '/leistungen/renovierung', text: 'Modernisierung' }, { href: '/leistungen/badsanierung', text: 'Badsanierung' },
+    { href: '/leistungen/komplettsanierung', text: 'Komplettsanierung' }, { href: '/ratgeber', text: 'Ratgeber' }, { href: '/ueber-uns', text: 'Über uns' },
     { href: '/faq', text: 'FAQ' }, { href: '/kontakt', text: 'Kontakt' }
   ];
   for (const l of footerLinks) {

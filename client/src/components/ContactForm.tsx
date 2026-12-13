@@ -385,7 +385,7 @@ export default function ContactForm({ phoneNumber, eingebettet = false, vorgabeB
                 type="text"
                 value={formData.subject}
                 onChange={(e) => handleInputChange("subject", e.target.value)}
-                placeholder="z.B. Komplettsanierung Wohnung, Wasserschaden Bad..."
+                placeholder="z.B. Heizung fällt aus, Wasserschaden Bad, neue Elektrik..."
                 data-testid="input-subject"
                 required
                 aria-invalid={fehlerZeigen && !!pflichtFehler.subject}
@@ -655,7 +655,7 @@ export default function ContactForm({ phoneNumber, eingebettet = false, vorgabeB
             <div className="space-y-4 pt-2 border-t">
               <div>
                 <label htmlFor="kontakt-objekt-strasse" className="block text-sm font-medium mb-1">Bauvorhaben-Adresse (falls abweichend von Ihrer Adresse)</label>
-                <p className="text-xs text-muted-foreground mb-2">Nur ausfüllen, wenn die Sanierung an einer anderen Adresse stattfindet.</p>
+                <p className="text-xs text-muted-foreground mb-2">Nur ausfüllen, wenn die Arbeiten an einer anderen Adresse stattfinden.</p>
                 <div className="mb-3">
                   <AddressAutocomplete id="kontakt-objekt-strasse"
                     value={formData.objektAddress}

@@ -6,16 +6,16 @@ const renodexLogo = "/renodex-logo-96.png";
 /** Footer-Linkliste aller Hauptseiten (Ziel 918, interne Verlinkung). */
 const FOOTER_LEISTUNGEN = [
   { href: "/leistungen", text: "Alle Leistungen" },
+  { href: "/leistungen/sanitaer", text: "Sanitär" },
+  { href: "/leistungen/heizung", text: "Heizung" },
+  { href: "/leistungen/elektroinstallation", text: "Elektroinstallation" },
+  { href: "/leistungen/renovierung", text: "Modernisierung und Renovierung" },
+  { href: "/leistungen/badsanierung", text: "Badsanierung" },
+  { href: "/leistungen/waermepumpe", text: "Wärmepumpe" },
+  { href: "/leistungen/photovoltaik", text: "Photovoltaik" },
   { href: "/leistungen/komplettsanierung", text: "Komplettsanierung" },
   { href: "/leistungen/haussanierung", text: "Haussanierung" },
   { href: "/leistungen/wohnungssanierung", text: "Wohnungssanierung" },
-  { href: "/leistungen/renovierung", text: "Renovierung" },
-  { href: "/leistungen/badsanierung", text: "Badsanierung" },
-  { href: "/leistungen/sanitaer", text: "Sanitär" },
-  { href: "/leistungen/heizung", text: "Heizung" },
-  { href: "/leistungen/waermepumpe", text: "Wärmepumpe" },
-  { href: "/leistungen/photovoltaik", text: "Photovoltaik" },
-  { href: "/leistungen/elektroinstallation", text: "Elektroinstallation" },
   { href: "/leistungen/bodenverlegung", text: "Bodenverlegung" },
   { href: "/leistungen/malerarbeiten-fassade", text: "Malerarbeiten und Fassade" },
   { href: "/leistungen/mauerwerksabdichtung", text: "Mauerwerksabdichtung" },
@@ -32,8 +32,8 @@ const FOOTER_RATGEBER = [
   { href: "/wasserschaden", text: "Wasserschaden" },
   { href: "/heizung-ausfall", text: "Heizungsausfall" },
   { href: "/waermepumpe-photovoltaik", text: "Wärmepumpe und Photovoltaik" },
-  { href: "/ratgeber", text: "Sanierungs-Ratgeber" },
-  { href: "/faq", text: "FAQ Sanierung" },
+  { href: "/ratgeber", text: "Ratgeber Haus und Wohnung" },
+  { href: "/faq", text: "Häufige Fragen" },
   { href: "/sofort-hilfe", text: "Digitale Erstberatung" },
   { href: "/ueber-uns", text: "Über uns" },
   { href: "/kontakt", text: "Kontakt" },
@@ -85,11 +85,11 @@ export default function Footer({ phoneNumber, ohneTelefon = false }: FooterProps
               </div>
               <div>
                 <div className="font-bold text-sm text-white leading-none">Renodex</div>
-                <div className="text-xs text-primary font-medium leading-none mt-0.5">Sanierung München</div>
+                <div className="text-xs text-primary font-medium leading-none mt-0.5">Sanitär · Heizung · Elektro</div>
               </div>
             </a>
             <p className="text-[#b5b5bd] text-xs leading-snug m-0">
-              Koordination & Bauleitung München. Netzwerk aus Fachfirmen.
+              Sanitär, Heizung, Elektro und Modernisierung in München. Netzwerk aus Fachfirmen.
             </p>
           </div>
 

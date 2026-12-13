@@ -99,7 +99,7 @@ export default function KvRechner() {
     <div id="kv-rechner" className="max-w-7xl mx-auto px-4" data-testid="kv-rechner">
       <div className="rounded-xl bg-muted text-foreground p-4 md:p-6">
         <p className="text-sm font-semibold uppercase tracking-wide text-primary">Kostenvoranschlag online</p>
-        <h2 className="text-2xl md:text-3xl font-bold mt-1">Was kostet Ihre Sanierung? Rechnen Sie es in zwei Minuten aus</h2>
+        <h2 className="text-2xl md:text-3xl font-bold mt-1">Was kostet Ihr Vorhaben? Rechnen Sie es in zwei Minuten aus</h2>
         <p className="text-muted-foreground mt-2">Wählen Sie, was gemacht werden soll, und beantworten Sie ein paar kurze Fragen. Den Preis sehen Sie sofort, berechnet aus unserem aktuellen Preiskatalog. Den Kostenvoranschlag schicken wir Ihnen danach per E-Mail.</p>
 
         <div className="mt-6 rounded-xl border bg-background p-4 md:p-6 shadow-sm">

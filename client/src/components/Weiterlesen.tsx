@@ -21,15 +21,15 @@ export const WEITERLESEN: Record<string, WeiterlesenLink[]> = {
     { href: "/wasserschaden", text: "Wasserschaden: was jetzt zu tun ist" },
     { href: "/heizung-ausfall", text: "Heizungsausfall: so gehen wir vor" },
     { href: "/waermepumpe-photovoltaik", text: "Wärmepumpe und Photovoltaik kombinieren" },
-    { href: "/ratgeber", text: "Sanierungs-Ratgeber" },
+    { href: "/ratgeber", text: "Ratgeber für Haus und Wohnung" },
   ],
   "/leistungen": [
     { href: "/preise", text: "Preise und Ablauf" },
     { href: "/komplettsanierung-kosten", text: "Was kostet eine Komplettsanierung?" },
     { href: "/sanierung-reparatur", text: "Reparatur oder Sanierung?" },
     { href: "/waermepumpe-photovoltaik", text: "Wärmepumpe und Photovoltaik kombinieren" },
-    { href: "/ratgeber", text: "Sanierungs-Ratgeber" },
-    { href: "/faq", text: "Häufige Fragen zur Sanierung" },
+    { href: "/ratgeber", text: "Ratgeber für Haus und Wohnung" },
+    { href: "/faq", text: "Häufige Fragen" },
     ANFRAGE,
   ],
   "/ratgeber": [
@@ -84,7 +84,7 @@ export const WEITERLESEN: Record<string, WeiterlesenLink[]> = {
     { href: "/waermepumpe-photovoltaik", text: "Wärmepumpe und Photovoltaik kombinieren" },
     { href: "/leistungen/sanitaer", text: "Sanitär" },
     { href: "/wasserschaden", text: "Wasserschaden: was jetzt zu tun ist" },
-    { href: "/ratgeber", text: "Sanierungs-Ratgeber" },
+    { href: "/ratgeber", text: "Ratgeber für Haus und Wohnung" },
     ANFRAGE,
   ],
   "/sanierung-reparatur": [
@@ -93,7 +93,7 @@ export const WEITERLESEN: Record<string, WeiterlesenLink[]> = {
     { href: "/leistungen/haussanierung", text: "Haussanierung" },
     { href: "/wasserschaden", text: "Wasserschaden: was jetzt zu tun ist" },
     { href: "/preise", text: "Preise und Ablauf" },
-    { href: "/ratgeber", text: "Sanierungs-Ratgeber" },
+    { href: "/ratgeber", text: "Ratgeber für Haus und Wohnung" },
     ANFRAGE,
   ],
   "/waermepumpe-photovoltaik": [
@@ -108,7 +108,7 @@ export const WEITERLESEN: Record<string, WeiterlesenLink[]> = {
   "/ueber-uns": [
     { href: "/leistungen/komplettsanierung", text: "Komplettsanierung" },
     { href: "/preise", text: "Preise und Ablauf" },
-    { href: "/ratgeber", text: "Sanierungs-Ratgeber" },
+    { href: "/ratgeber", text: "Ratgeber für Haus und Wohnung" },
     ANFRAGE,
   ],
   "/sofort-hilfe": [
@@ -121,7 +121,7 @@ export const WEITERLESEN: Record<string, WeiterlesenLink[]> = {
   "/kontakt": [
     { href: "/leistungen", text: "Alle Leistungen im Überblick" },
     { href: "/preise", text: "Preise und Ablauf" },
-    { href: "/faq", text: "Häufige Fragen zur Sanierung" },
+    { href: "/faq", text: "Häufige Fragen" },
     { href: "/sofort-hilfe", text: "Digitale Erstberatung mit Fotos" },
   ],
 };

@@ -128,7 +128,7 @@ export default function NewYearPopup() {
           </p>
           
           <p className="text-sm md:text-base text-white/80 mb-6">
-            Auch {newYear} sind wir wieder für Sie da – bei der Komplettsanierung von Haus und Wohnung, aus einer Hand.
+            Auch {newYear} sind wir wieder für Sie da – bei Sanitär, Heizung, Elektro und Modernisierung, aus einer Hand.
           </p>
           
           <div className="flex flex-wrap justify-center gap-4 text-sm text-white/70">

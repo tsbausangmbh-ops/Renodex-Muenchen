@@ -9,19 +9,19 @@ import { HelpCircle, MapPin, Clock, Shield, Coins, Mail, Wrench, Home } from "lu
 
 const faqItems = [
   {
+    icon: Wrench,
+    question: "Welche Arbeiten übernimmt Renodex?",
+    answer: "Sanitär, Heizung, Elektro und Modernisierung, dazu Badsanierung, Wärmepumpe und Photovoltaik. Von der kleinen Reparatur bis zur Komplettmodernisierung: Sie schildern Ihr Problem einmal, wir koordinieren die passenden Fachfirmen. Sie können einzelne Gewerke beauftragen oder alles zusammen."
+  },
+  {
     icon: Clock,
-    question: "Wie läuft eine Komplettsanierung bei Renodex ab?",
-    answer: "Sie fragen digital mit Fotos an. Nach der Besichtigung erstellt Renodex ein verbindliches Angebot, bei mehreren Gewerken als Gesamtpaket – Sanitär, Heizung, Elektro und Ausbau. Anschließend koordinieren wir die Handwerker so, dass ein Gewerk nach dem anderen ohne unnötige Wartezeit dazwischen läuft. Sie haben während der gesamten Sanierung einen festen Ansprechpartner."
+    question: "Wie läuft ein Auftrag bei Renodex ab?",
+    answer: "Sie fragen digital mit Fotos an. Nach der Besichtigung erstellt Renodex ein verbindliches Angebot, bei mehreren Gewerken als Gesamtpaket – Sanitär, Heizung, Elektro und Ausbau. Anschließend koordinieren wir die Handwerker so, dass ein Gewerk nach dem anderen ohne unnötige Wartezeit dazwischen läuft. Sie haben während des gesamten Auftrags einen festen Ansprechpartner."
   },
   {
     icon: Coins,
-    question: "Was kostet eine Komplettsanierung in München?",
-    answer: "Das hängt stark vom Umfang ab – ob nur ein Bad, eine ganze Wohnung oder ein Haus saniert wird, und ob Heizung oder Elektro mit erneuert werden. Nach Ihrer digitalen Anfrage und der Besichtigung nennen wir Ihnen einen verbindlichen Preis für den beschriebenen Umfang, keine vagen Schätzungen."
-  },
-  {
-    icon: Wrench,
-    question: "Übernehmen Sie auch einzelne Gewerke, nicht nur Komplettsanierungen?",
-    answer: "Ja. Sie können einzelne Leistungen wie Sanitär, Heizung oder Elektro getrennt beauftragen, oder alles zusammen als Komplettsanierung. Das Partnernetzwerk stimmt sich in beiden Fällen ab, damit nichts doppelt gemacht wird."
+    question: "Was kostet mein Vorhaben in München?",
+    answer: "Das hängt stark vom Umfang ab – ob eine einzelne Reparatur, ein neues Bad oder eine ganze Wohnung, und ob Heizung oder Elektro mit erneuert werden. Nach Ihrer digitalen Anfrage und der Besichtigung nennen wir Ihnen einen verbindlichen Preis für den beschriebenen Umfang, keine vagen Schätzungen."
   },
   {
     icon: Shield,
@@ -55,7 +55,7 @@ export default function FAQSection({ children }: { children?: ReactNode }) {
             Häufige Fragen
           </div>
           <h2 className="text-3xl md:text-4xl font-bold mb-2">
-            FAQ – Sanierung & Renovierung München
+            FAQ – Sanitär, Heizung, Elektro & Modernisierung
           </h2>
           <p className="text-muted-foreground">
             Fragen zu <strong>Ablauf</strong>, <strong>Kosten</strong> und <strong>Gewerken</strong>.

@@ -42,7 +42,7 @@ const SERVICES = [
     slug: "faq",
     name: "Fragen & Antworten",
     icon: Building2,
-    description: "Häufige Fragen zur Sanierung"
+    description: "Häufige Fragen zu unseren Leistungen"
   },
 ];
 

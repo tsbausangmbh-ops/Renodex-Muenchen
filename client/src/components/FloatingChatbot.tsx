@@ -15,7 +15,7 @@ export default function FloatingChatbot() {
   const [messages, setMessages] = useState<Message[]>([
     {
       role: "assistant",
-      content: "Willkommen! Ich bin der KI-Assistent von Renodex.\n\nWir sind Ihr Partnernetzwerk für die Komplettsanierung von Haus und Wohnung aus einer Hand – von Sanitär und Heizung über Elektro bis hin zum Innenausbau.\n\nBitte schildern Sie mir Ihr Anliegen!",
+      content: "Willkommen! Ich bin der KI-Assistent von Renodex.\n\nWir sind Ihr Partnernetzwerk für Sanitär, Heizung, Elektro und Modernisierung – von der kleinen Reparatur bis zum ganzen Haus.\n\nBitte schildern Sie mir Ihr Anliegen!",
     },
   ]);
   const [input, setInput] = useState("");

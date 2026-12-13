@@ -16,7 +16,7 @@ export default function HeroSection({ onRequestQuote }: HeroSectionProps) {
       <div
         className="absolute inset-0 bg-cover bg-center"
         role="img"
-        aria-label="Handwerkerteam für Sanierung und Renovierung vor Firmentransportern auf dem Betriebshof"
+        aria-label="Handwerkerteam für Sanitär, Heizung, Elektro und Modernisierung vor Firmentransportern auf dem Betriebshof"
         style={{ backgroundImage: `url(/images/optimized/handwerker-team-sanierung-muenchen.webp)` }}
       />
       <div className="absolute inset-0 bg-gradient-to-r from-black/90 via-black/75 to-black/50" />

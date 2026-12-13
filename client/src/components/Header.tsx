@@ -17,14 +17,15 @@ interface HeaderProps {
 const navLinks = [
   { label: "Startseite", href: "/" },
   { label: "Leistungen", href: "/leistungen", children: [
+    { label: "Sanitär & Heizung", href: "/leistungen/sanitaer" },
+    { label: "Elektroinstallation", href: "/leistungen/elektroinstallation" },
+    { label: "Modernisierung", href: "/leistungen/renovierung" },
+    { label: "Badsanierung", href: "/leistungen/badsanierung" },
+    { label: "Wärmepumpe", href: "/leistungen/waermepumpe" },
+    { label: "Photovoltaik", href: "/leistungen/photovoltaik" },
     { label: "Komplettsanierung", href: "/leistungen/komplettsanierung" },
     { label: "Haussanierung", href: "/leistungen/haussanierung" },
     { label: "Wohnungssanierung", href: "/leistungen/wohnungssanierung" },
-    { label: "Badsanierung", href: "/leistungen/badsanierung" },
-    { label: "Elektroinstallation", href: "/leistungen/elektroinstallation" },
-    { label: "Sanitär & Heizung", href: "/leistungen/sanitaer" },
-    { label: "Wärmepumpe", href: "/leistungen/waermepumpe" },
-    { label: "Photovoltaik", href: "/leistungen/photovoltaik" },
     { label: "Alle Leistungen", href: "/leistungen" },
   ]},
   { label: "Über uns", href: "/ueber-uns" },
@@ -106,7 +107,7 @@ export default function Header({ phoneNumber }: HeaderProps) {
               />
               <div className="leading-tight">
                 <span className="block text-[15px] font-black text-gray-900 tracking-tight">Renodex</span>
-                <span className="block text-[14px] font-bold text-marine leading-tight">Sanierung München</span>
+                <span className="block text-[14px] font-bold text-marine leading-tight">Sanitär · Elektro</span>
               </div>
             </div>
           </Link>
