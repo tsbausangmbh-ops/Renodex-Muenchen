@@ -11,24 +11,24 @@ const lagen = [
   {
     id: "klein",
     groesse: "Kleine Arbeit",
-    lage: "„Etwas ist kaputt und soll wieder funktionieren.“",
-    text: "Ein Hahn tropft, eine Steckdose ist tot, die Heizung macht Geräusche. Sie brauchen keine große Baustelle, sondern jemanden, der sich kümmert.",
+    lage: "Reparatur und einzelne Arbeiten",
+    text: "Tropfender Hahn, tote Steckdose oder Geräusche an der Heizung – auch kleine Arbeiten übernehmen wir.",
     loesung: "Sie zeigen uns die Stelle per Foto. Wir klären mit der passenden Fachfirma, was zu tun ist.",
     betreff: "Reparatur / kleine Arbeit",
   },
   {
     id: "bereich",
     groesse: "Ein Bereich wird neu",
-    lage: "„Das Bad, die Heizung oder der Strom sind in die Jahre gekommen.“",
-    text: "Sie wissen, dass etwas passieren muss. Offen ist, womit man anfängt und welche Gewerke dazugehören.",
+    lage: "Bad, Heizung oder Elektrik erneuern",
+    text: "Wenn ein Bereich in die Jahre gekommen ist, klären wir, womit man anfängt und welche Gewerke dazugehören.",
     loesung: "Sie beschreiben, was stört und wie es werden soll. Wir stimmen die Gewerke aufeinander ab.",
     betreff: "Erneuerung eines Bereichs",
   },
   {
     id: "komplett",
     groesse: "Haus oder Wohnung komplett",
-    lage: "„Alles soll neu, und ich will nicht jeder Firma einzeln nachlaufen.“",
-    text: "Sanitär, Heizung, Elektro und Ausbau greifen ineinander. Ohne Abstimmung wartet ein Gewerk auf das andere.",
+    lage: "Alle Gewerke, ein Ansprechpartner",
+    text: "Bei Haus oder Wohnung komplett greifen Sanitär, Heizung, Elektro und Ausbau ineinander.",
     loesung: "Sie haben einen Ansprechpartner. Er koordiniert die Gewerke von der Planung bis zur Abnahme.",
     betreff: "Komplettsanierung",
   },
@@ -38,17 +38,17 @@ export function StartLage({ onAnfragen }: { onAnfragen: Anfragen }) {
   return (
     <section className="bg-muted py-12 md:py-16" id="ihr-anliegen" data-testid="section-lage">
       <div className="max-w-7xl mx-auto px-4">
-        <h2 className="text-3xl md:text-4xl font-bold mb-3">Wo drückt es bei Ihnen?</h2>
-        <p className="text-muted-foreground text-lg max-w-2xl mb-8">
-          Vom tropfenden Hahn bis zur Komplettmodernisierung: Suchen Sie sich den Satz aus, der zu Ihrer Lage passt.
+        <h2 className="text-2xl md:text-3xl font-bold mb-3">Welche Arbeit steht bei Ihnen an?</h2>
+        <p className="text-muted-foreground text-lg leading-relaxed max-w-2xl mb-8">
+          Egal ob einzelne Reparatur, ein neuer Bereich oder das ganze Haus – Renodex koordiniert die passenden Gewerke.
         </p>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           {lagen.map((l) => (
             <article key={l.id} className="flex flex-col bg-card rounded-md border-t-4 border-t-primary p-6" data-testid={`lage-${l.id}`}>
               <p className="text-sm font-bold uppercase tracking-wide text-muted-foreground mb-2">{l.groesse}</p>
-              <h3 className="text-xl font-bold mb-3 leading-snug">{l.lage}</h3>
-              <p className="text-muted-foreground mb-3">{l.text}</p>
-              <p className="flex items-start gap-2 font-medium mb-5">
+              <h3 className="font-semibold text-lg mb-3">{l.lage}</h3>
+              <p className="text-muted-foreground text-sm leading-relaxed mb-3">{l.text}</p>
+              <p className="flex items-start gap-2 text-sm font-medium leading-relaxed mb-5">
                 <Check className="w-5 h-5 text-primary shrink-0 mt-0.5" aria-hidden="true" />
                 <span>{l.loesung}</span>
               </p>
@@ -79,8 +79,8 @@ export function StartLeistungen({ onAnfragen }: { onAnfragen: Anfragen }) {
   return (
     <section className="bg-zinc-900 anthrazit-glanz py-12 md:py-16" id="leistungen" data-testid="section-services">
       <div className="max-w-7xl mx-auto px-4">
-        <h2 className="text-3xl md:text-4xl font-bold mb-3 text-white">Heizung, Sanitär, Elektro oder Modernisierungen aus einer Hand</h2>
-        <p className="text-white/80 text-lg max-w-2xl mb-8">
+        <h2 className="text-2xl md:text-3xl font-bold mb-3 text-white">Heizung, Sanitär, Elektro oder Modernisierungen aus einer Hand</h2>
+        <p className="text-white/80 text-lg leading-relaxed max-w-2xl mb-8">
           Wählen Sie, wobei wir helfen sollen. Mehrere Themen auf einmal sind kein Problem, wir koordinieren sie als einen Auftrag.
         </p>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -88,8 +88,8 @@ export function StartLeistungen({ onAnfragen }: { onAnfragen: Anfragen }) {
             <article key={l.id} className="flex flex-col bg-card text-foreground rounded-md overflow-hidden" data-testid={`leistung-${l.id}`}>
               <img src={`${BILD}${l.bild}.webp`} alt={l.alt} className="w-full h-36 object-cover" loading="lazy" decoding="async" width={1200} height={655} />
               <div className="flex flex-col flex-1 p-4">
-                <h3 className="font-bold text-lg mb-1">{l.titel}</h3>
-                <p className="text-muted-foreground text-sm mb-3">{l.text}</p>
+                <h3 className="font-semibold text-lg mb-1">{l.titel}</h3>
+                <p className="text-muted-foreground text-sm leading-relaxed mb-3">{l.text}</p>
                 <Button className="mt-auto w-full" onClick={() => onAnfragen(l.titel)} data-testid={`button-leistung-${l.id}`}>
                   {l.titel} anfragen
                 </Button>
@@ -100,8 +100,8 @@ export function StartLeistungen({ onAnfragen }: { onAnfragen: Anfragen }) {
             </article>
           ))}
           <article className="flex flex-col justify-center rounded-md bg-primary text-white p-6" data-testid="leistung-unsicher">
-            <h3 className="font-bold text-xl mb-2">Nicht sicher, was Sie brauchen?</h3>
-            <p className="mb-4">Beschreiben Sie einfach das Problem. Die Zuordnung zum Gewerk übernehmen wir.</p>
+            <h3 className="font-semibold text-lg mb-2">Nicht sicher, was Sie brauchen?</h3>
+            <p className="text-sm leading-relaxed mb-4">Beschreiben Sie einfach das Problem. Die Zuordnung zum Gewerk übernehmen wir.</p>
             <button type="button" onClick={() => onAnfragen()} className="min-h-11 rounded-md bg-muted text-foreground font-bold px-4" data-testid="button-leistung-unsicher">
               Problem schildern
             </button>
@@ -126,16 +126,16 @@ export function StartAblauf({ onAnfragen }: { onAnfragen: Anfragen }) {
   return (
     <section className="bg-muted py-12 md:py-16" id="ablauf" data-testid="section-ablauf">
       <div className="max-w-7xl mx-auto px-4">
-        <h2 className="text-3xl md:text-4xl font-bold mb-3">Vier Schritte vom Problem zur Lösung</h2>
-        <p className="text-muted-foreground text-lg max-w-2xl mb-8">
-          Stellen Sie sich vor, Sie erklären Ihr Anliegen nur einmal. Danach wissen Sie, wer sich meldet und was als Nächstes kommt.
+        <h2 className="text-2xl md:text-3xl font-bold mb-3">So läuft Ihre Anfrage ab</h2>
+        <p className="text-muted-foreground text-lg leading-relaxed max-w-2xl mb-8">
+          Sie beschreiben Ihr Anliegen einmal. Danach stimmen wir Besichtigung, Angebot und Ausführung mit Ihnen ab.
         </p>
         <ol className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
           {schritte.map((s, i) => (
             <li key={s.titel} className="bg-card rounded-md p-5">
               <span className="flex w-10 h-10 items-center justify-center rounded-full bg-primary text-white font-bold mb-3" aria-hidden="true">{i + 1}</span>
-              <h3 className="font-bold text-lg mb-1">{s.titel}</h3>
-              <p className="text-muted-foreground">{s.text}</p>
+              <h3 className="font-semibold text-lg mb-1">{s.titel}</h3>
+              <p className="text-muted-foreground text-sm leading-relaxed">{s.text}</p>
             </li>
           ))}
         </ol>
@@ -151,26 +151,26 @@ export function StartVertrauen() {
   return (
     <section className="bg-zinc-900 anthrazit-glanz py-12 md:py-16 text-white" id="referenzen" data-testid="section-trust">
       <div className="max-w-7xl mx-auto px-4">
-        <h2 className="text-3xl md:text-4xl font-bold mb-8" data-testid="heading-trust-reviews">Woran Sie bei Renodex sind</h2>
+        <h2 className="text-2xl md:text-3xl font-bold mb-8" data-testid="heading-trust-reviews">Woran Sie bei Renodex sind</h2>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
           <div className="rounded-md border border-white/20 p-5">
-            <h3 className="font-bold text-lg mb-2">Ein Ansprechpartner</h3>
-            <p className="text-white/80">Renodex übernimmt die Koordination. Sie müssen die Gewerke nicht selbst abstimmen.</p>
+            <h3 className="font-semibold text-lg mb-2">Ein Ansprechpartner</h3>
+            <p className="text-white/80 text-sm leading-relaxed">Renodex übernimmt die Koordination. Sie müssen die Gewerke nicht selbst abstimmen.</p>
           </div>
           <div className="rounded-md border border-white/20 p-5">
-            <h3 className="font-bold text-lg mb-2">Fachfirmen je Gewerk</h3>
-            <p className="text-white/80">Alle meisterpflichtigen Gewerke führen eingetragene Fachfirmen aus. Renodex übernimmt die Koordination.</p>
+            <h3 className="font-semibold text-lg mb-2">Fachfirmen je Gewerk</h3>
+            <p className="text-white/80 text-sm leading-relaxed">Alle meisterpflichtigen Gewerke führen eingetragene Fachfirmen aus. Renodex übernimmt die Koordination.</p>
           </div>
           <div className="rounded-md border border-white/20 p-5">
-            <h3 className="font-bold text-lg mb-2">Klarer Vertrag</h3>
-            <p className="text-white/80">Sie schließen ihn wahlweise mit Renodex oder direkt mit der ausführenden Fachfirma. Die gesetzliche Gewährleistung besteht gegenüber Ihrem Vertragspartner.</p>
+            <h3 className="font-semibold text-lg mb-2">Klarer Vertrag</h3>
+            <p className="text-white/80 text-sm leading-relaxed">Sie schließen ihn wahlweise mit Renodex oder direkt mit der ausführenden Fachfirma. Die gesetzliche Gewährleistung besteht gegenüber Ihrem Vertragspartner.</p>
           </div>
         </div>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           <img src={`${BILD}schluesseluebergabe-abnahme-sanierung.webp`} alt="Handschlag und Schlüsselübergabe bei der Abnahme einer sanierten Wohnung" className="w-full h-full max-h-72 object-cover rounded-md" loading="lazy" decoding="async" width={1200} height={655} />
           <div id="einsatzgebiet">
-            <h3 className="font-bold text-lg mb-2">Einsatzgebiet München</h3>
-            <p className="text-white/80 mb-3">Im Umkreis von 5 km um München koordinieren wir Ihr Vorhaben vor Ort.</p>
+            <h3 className="font-semibold text-lg mb-2">Einsatzgebiet München</h3>
+            <p className="text-white/80 text-sm leading-relaxed mb-3">Im Umkreis von 5 km um München koordinieren wir Ihr Vorhaben vor Ort.</p>
             <ul className="flex flex-wrap gap-2 mb-4">
               {orte.map((o) => <li key={o} className="rounded-md border border-white/20 px-3 py-1 text-sm">{o}</li>)}
             </ul>

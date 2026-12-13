@@ -26,7 +26,7 @@ export default function HeroSection({ onRequestQuote }: HeroSectionProps) {
         <div className="max-w-2xl">
           <p className="inline-block bg-primary text-white font-bold rounded-md px-3 py-1 mb-4">Renodex: die Problemlöser für Haus und Wohnung</p>
           <h1 className="text-3xl md:text-4xl font-bold text-white mb-6 leading-tight">Sanitär, Heizung, Elektro und Modernisierung in München – aus einer Hand</h1>
-          <p className="text-lg md:text-xl text-white/90 mb-8 leading-relaxed">
+          <p className="text-lg text-white/90 mb-8 leading-relaxed">
             Etwas tropft, streikt oder soll endlich neu werden? Sie schildern Ihr Problem einmal, wir kümmern uns um den Weg zur Lösung: von der kleinen Reparatur bis zur Komplettmodernisierung, mit einem Ansprechpartner in München.
           </p>
 

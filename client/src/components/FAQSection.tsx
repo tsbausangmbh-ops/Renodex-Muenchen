@@ -54,7 +54,7 @@ export default function FAQSection({ children }: { children?: ReactNode }) {
             <HelpCircle className="w-3 h-3 text-marine" />
             Häufige Fragen
           </div>
-          <h2 className="text-3xl md:text-4xl font-bold mb-2">
+          <h2 className="text-2xl md:text-3xl font-bold mb-2">
             FAQ – Sanitär, Heizung, Elektro & Modernisierung
           </h2>
           <p className="text-muted-foreground">
