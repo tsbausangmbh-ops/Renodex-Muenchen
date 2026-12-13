@@ -150,12 +150,12 @@ export default function Kontakt() {
         <section className="bg-muted/30 py-12 md:py-16">
           <div className="max-w-7xl mx-auto px-4">
             <h2 className="text-xl md:text-2xl font-bold mb-4 text-center" data-testid="heading-kontakt-area">
-              Einsatzgebiet München – im Umkreis von 25 km
+              Einsatzgebiet München – im Umkreis von 5 km
             </h2>
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
               <div>
                 <p className="text-muted-foreground text-sm mb-3">
-                  Unser Partnernetzwerk ist in München und Umgebung – etwa Puchheim oder Untermenzing – im Umkreis von 25 km für Sie
+                  Unser Partnernetzwerk ist in München und Umgebung – etwa Puchheim oder Untermenzing – im Umkreis von 5 km für Sie
                   vor Ort.
                 </p>
                 <p className="text-muted-foreground text-sm mb-4">

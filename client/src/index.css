@@ -409,3 +409,48 @@ a.cta-touch-target {
   .btn-glanz:hover::before { animation: none; }
 }
 
+
+/* Startseite in drei Farben (Betreiber 13.12.2026): Rot (Signalrot aus dem Logo), Anthrazit mit Glanz, Hellgrau.
+   Gilt nur, solange <body> die Klasse start-3f trägt (pages/home.tsx); alle anderen Seiten bleiben unverändert. */
+body.start-3f {
+  --background: 210 14% 93%;
+  --foreground: 210 10% 14%;
+  --border: 210 10% 82%;
+  --card: 210 14% 97%;
+  --card-foreground: 210 10% 14%;
+  --card-border: 210 10% 84%;
+  --popover: 210 14% 97%;
+  --popover-foreground: 210 10% 14%;
+  --primary: 357 97% 44%;
+  --primary-border: hsl(357 97% 38%);
+  --secondary: 210 10% 14%;
+  --secondary-foreground: 210 14% 93%;
+  --marine: 210 10% 14%;
+  --marine-auf-dunkel: 210 14% 93%;
+  --tiefblau: 210 10% 14%;
+  --muted: 210 14% 90%;
+  --muted-foreground: 210 8% 30%;
+  --accent: 210 14% 90%;
+  --accent-foreground: 210 10% 14%;
+  --input: 210 10% 72%;
+  --ring: 357 97% 44%;
+  --destructive: 357 97% 38%;
+}
+body.start-3f .btn-glanz {
+  background: linear-gradient(135deg, hsl(var(--primary)) 0%, hsl(var(--primary)) 55%, hsl(357 97% 34%) 100%);
+  background-color: hsl(var(--primary));
+}
+body.start-3f .anthrazit-glanz,
+body.start-3f .bg-zinc-900,
+body.start-3f .bg-\[\#1a1a1a\] {
+  background-color: hsl(210 10% 14%);
+  background-image: linear-gradient(135deg, hsl(210 10% 22%) 0%, hsl(210 10% 14%) 35%, hsl(210 10% 9%) 70%, hsl(210 10% 18%) 100%);
+}
+body.start-3f header .bg-white { background-color: hsl(210 14% 93%); }
+body.start-3f footer .text-primary,
+body.start-3f footer [class*="214_80"] { color: hsl(210 14% 93%); }
+body.start-3f .text-muted-foreground { color: hsl(var(--muted-foreground)) !important; }
+body.start-3f .bg-zinc-900 .bg-card .text-muted-foreground { color: hsl(210 8% 30%) !important; }
+body.start-3f [class*="bg-green"] { background-color: hsl(210 14% 97%); border-color: hsl(357 97% 44%); }
+body.start-3f .bg-green-500 { background-color: hsl(357 97% 44%); }
+body.start-3f [class*="text-green"] { color: hsl(210 10% 14%); }

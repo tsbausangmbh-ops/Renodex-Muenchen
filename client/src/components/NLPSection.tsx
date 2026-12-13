@@ -96,7 +96,7 @@ export default function NLPSection({ onContactClick, phoneNumber }: NLPSectionPr
                 <div className="grid grid-cols-3 gap-2 text-center text-xs">
                   <div data-testid="nlp-stat-0">
                     <Clock className="w-4 h-4 mx-auto mb-1 text-marine" />
-                    <div className="font-bold">25 km</div>
+                    <div className="font-bold">5 km</div>
                     <div className="text-white/70">Radius München</div>
                   </div>
                   <div data-testid="nlp-stat-1">

@@ -131,14 +131,17 @@ interface WeiterlesenProps {
   titel?: string;
   /** Hintergrund, abgesetzt von der Sektion davor (Raster-Prüfung fehler_3_layout). */
   hintergrund?: string;
+  /** Startseite: innerhalb der FAQ-Sektion, ohne eigene <section>. */
+  eingebettet?: boolean;
 }
 
-export default function Weiterlesen({ seite, titel = "Weiterlesen", hintergrund = "bg-muted/30" }: WeiterlesenProps) {
+export default function Weiterlesen({ seite, titel = "Weiterlesen", hintergrund = "bg-muted/30", eingebettet = false }: WeiterlesenProps) {
   const links = (WEITERLESEN[seite] ?? []).filter((l) => l.href !== seite);
   if (links.length === 0) return null;
+  const Huelle = eingebettet ? "div" : "section";
   return (
-    <section className={`${hintergrund} py-8 sm:py-10`} data-testid="section-weiterlesen">
-      <div className="max-w-7xl mx-auto px-4">
+    <Huelle className={eingebettet ? "mt-10" : `${hintergrund} py-8 sm:py-10`} data-testid="section-weiterlesen">
+      <div className={eingebettet ? "" : "max-w-7xl mx-auto px-4"}>
         <h2 className="text-xl font-semibold mb-4">{titel}</h2>
         <nav aria-label={titel}>
           <ul className="flex flex-wrap gap-3">
@@ -156,6 +159,6 @@ export default function Weiterlesen({ seite, titel = "Weiterlesen", hintergrund 
           </ul>
         </nav>
       </div>
-    </section>
+    </Huelle>
   );
 }

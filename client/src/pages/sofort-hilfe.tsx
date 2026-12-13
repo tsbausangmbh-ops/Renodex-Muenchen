@@ -399,7 +399,7 @@ export default function Notdienst() {
               </p>
 
               <p className="text-muted-foreground leading-relaxed">
-                Unser Einsatzgebiet umfasst München und das Umland im Umkreis von 25 km: von Schwabing über
+                Unser Einsatzgebiet umfasst München und das Umland im Umkreis von 5 km: von Schwabing über
                 Bogenhausen, Haidhausen und Sendling bis nach Pasing, Laim und Obermenzing. Auch im Umland
                 wie Grünwald, Puchheim, Germering und Garching sind wir für Sie erreichbar.
               </p>

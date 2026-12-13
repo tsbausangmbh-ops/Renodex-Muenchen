@@ -34,37 +34,99 @@ const BASE_URL = "https://renodex.de";
 const mainPagesContent: Record<string, PageContent> = {
   "/": {
     h1: "Komplettsanierung München – Haus und Wohnung aus einer Hand",
-    intro: "Renodex ist Ihr Partnernetzwerk für die Komplettsanierung von Haus und Wohnung in München und Umgebung. Sanitär, Heizung, Elektro, Wärmepumpe, Photovoltaik und weitere Gewerke koordinieren wir aus einer Hand – damit Sie nicht mit vier verschiedenen Handwerkern gleichzeitig planen müssen. Schicken Sie Ihre Anfrage mit Fotos an info@renodex.de oder über das Kontaktformular. Telefonisch erreichen Sie uns unter +49 89 381684766.",
+    intro: "Renodex: die Problemlöser für Haus und Wohnung. Etwas tropft, streikt oder soll endlich neu werden? Sie schildern Ihr Problem einmal, wir kümmern uns um den Weg zur Lösung: von der kleinen Reparatur bis zur Komplettmodernisierung, mit einem Ansprechpartner in München.",
     sections: [
       {
-        heading: "Eine Sanierung, viele Gewerke, ein Ansprechpartner",
-        text: "Wer eine Wohnung oder ein Haus saniert, hat es meist nicht mit einem einzigen Gewerk zu tun: Sanitär, Heizung, Elektro, Maler, Bodenverleger – jeder mit eigenem Termin, eigenem Angebot, eigener Zusage. Renodex koordiniert genau das aus einer Hand: Sie haben einen Ansprechpartner, der die Gewerke aufeinander abstimmt.",
+        heading: "Wo drückt es bei Ihnen?",
+        text: "Vom tropfenden Hahn bis zur Komplettmodernisierung: Suchen Sie sich den Satz aus, der zu Ihrer Lage passt.",
         subsections: [
           {
-            heading: "Komplettsanierung von Haus und Wohnung",
-            text: "Ob Einfamilienhaus, Mehrfamilienhaus oder Eigentumswohnung – wir übernehmen die Sanierung und Renovierung als Ganzes: von der Bestandsaufnahme über die Koordination der Gewerke bis zur Abnahme."
+            heading: "Kleine Arbeit: „Etwas ist kaputt und soll wieder funktionieren.“",
+            text: "Ein Hahn tropft, eine Steckdose ist tot, die Heizung macht Geräusche. Sie brauchen keine große Baustelle, sondern jemanden, der sich kümmert. Sie zeigen uns die Stelle per Foto. Wir klären mit der passenden Fachfirma, was zu tun ist."
           },
           {
-            heading: "Altbausanierung, Renovierung und Modernisierung",
-            text: "Von der energetischen Sanierung bis zur reinen Renovierung einzelner Räume – wir beraten ehrlich, was wirklich nötig ist und was nicht."
+            heading: "Ein Bereich wird neu: „Das Bad, die Heizung oder der Strom sind in die Jahre gekommen.“",
+            text: "Sie wissen, dass etwas passieren muss. Offen ist, womit man anfängt und welche Gewerke dazugehören. Sie beschreiben, was stört und wie es werden soll. Wir stimmen die Gewerke aufeinander ab."
           },
           {
-            heading: "Fördermöglichkeiten prüfen",
-            text: "Bei energetischen Maßnahmen prüfen wir gemeinsam mit Ihnen, welche KfW- und BAFA-Förderungen infrage kommen, und unterstützen bei der Antragstellung."
+            heading: "Haus oder Wohnung komplett: „Alles soll neu, und ich will nicht jeder Firma einzeln nachlaufen.“",
+            text: "Sanitär, Heizung, Elektro und Ausbau greifen ineinander. Ohne Abstimmung wartet ein Gewerk auf das andere. Sie haben einen Ansprechpartner. Er koordiniert die Gewerke von der Planung bis zur Abnahme."
           }
         ]
       },
       {
-        heading: "Unsere Leistungen im Überblick",
-        text: "Renodex bietet die Kernleistungen einer Komplettsanierung aus einer Hand: Badsanierung, Bodenverlegung, Malerarbeiten und Fassade, Elektroinstallation, Sanitärinstallation, Heizungsinstallation, Wärmepumpe, Photovoltaik, Türen, Mauerwerksabdichtung sowie Asbestsanierung. Details zu jedem einzelnen Gewerk finden Sie auf unserer Leistungen-Seite."
+        heading: "Sanierung, Renovierung und Komplettsanierung aus einer Hand",
+        text: "Wählen Sie, wobei wir helfen sollen. Mehrere Themen auf einmal sind kein Problem, wir koordinieren sie als einen Auftrag.",
+        subsections: [
+          {
+            heading: "Sanitär",
+            text: "Leitungen, Armaturen, Wasserschaden: reparieren oder erneuern."
+          },
+          {
+            heading: "Badsanierung",
+            text: "Vom Austausch einzelner Teile bis zum neuen Bad, auf Wunsch barrierefrei."
+          },
+          {
+            heading: "Heizung",
+            text: "Reparatur und Wartung bestehender Anlagen oder eine neue Heizung."
+          },
+          {
+            heading: "Elektro",
+            text: "Elektroinstallation im Altbau, Zählerschrank, Sicherungskasten."
+          },
+          {
+            heading: "Modernisierung",
+            text: "Haus oder Wohnung renovieren und ausbauen, einzeln oder komplett."
+          },
+          {
+            heading: "Wärmepumpe",
+            text: "Einschätzung zu Aufwand und Förderung, Einbau und Abstimmung mit Elektro."
+          },
+          {
+            heading: "PV-Anlage",
+            text: "Beratung und Installation von Photovoltaik, passend zu Strom und Heizung."
+          }
+        ]
       },
       {
-        heading: "So läuft eine Zusammenarbeit mit Renodex ab",
-        text: "Der Ablauf hat vier Schritte. Sie fragen digital mit Fotos an. Danach folgt die Besichtigung, anschließend erstellt Renodex das verbindliche Angebot, bei mehreren Gewerken als Gesamtpaket. Fachfirmen führen die Arbeiten aus, Renodex koordiniert die Gewerke bis zur gemeinsamen Abnahme."
+        heading: "Vier Schritte vom Problem zur Lösung",
+        text: "Stellen Sie sich vor, Sie erklären Ihr Anliegen nur einmal. Danach wissen Sie, wer sich meldet und was als Nächstes kommt.",
+        subsections: [
+          {
+            heading: "Problem zeigen",
+            text: "Sie schreiben uns, was los ist, und laden Fotos hoch. Das geht am Handy, ohne App."
+          },
+          {
+            heading: "Besichtigung abstimmen",
+            text: "Wir melden uns per E-Mail mit einem Terminvorschlag und sehen uns die Lage vor Ort an."
+          },
+          {
+            heading: "Angebot erhalten",
+            text: "Nach der Besichtigung erhalten Sie von Renodex ein Angebot, bei mehreren Gewerken als Gesamtpaket."
+          },
+          {
+            heading: "Arbeiten koordinieren",
+            text: "Die Fachfirma führt aus. Wir stimmen die Termine ab und bleiben Ihr Ansprechpartner bis zur Abnahme."
+          }
+        ]
       },
       {
-        heading: "Renodex in München und Umgebung",
-        text: "Wir sind für Sie in München und im Umkreis von 25 km tätig – von den Stadtteilen im Norden, Westen, Osten und Süden bis ins nähere Umland."
+        heading: "Woran Sie bei Renodex sind",
+        text: "Renodex übernimmt die Koordination. Sie müssen die Gewerke nicht selbst abstimmen.",
+        subsections: [
+          {
+            heading: "Fachfirmen je Gewerk",
+            text: "Alle meisterpflichtigen Gewerke führen eingetragene Fachfirmen aus. Renodex übernimmt die Koordination."
+          },
+          {
+            heading: "Klarer Vertrag",
+            text: "Sie schließen ihn wahlweise mit Renodex oder direkt mit der ausführenden Fachfirma. Die gesetzliche Gewährleistung besteht gegenüber Ihrem Vertragspartner."
+          }
+        ]
+      },
+      {
+        heading: "Einsatzgebiet München",
+        text: "Im Umkreis von 5 km um München koordinieren wir Ihr Vorhaben vor Ort."
       },
     ],
     faq: [
@@ -82,7 +144,7 @@ const mainPagesContent: Record<string, PageContent> = {
       },
       {
         question: "In welchem Gebiet ist Renodex tätig?",
-        answer: "Wir sind in München und Umgebung im Umkreis von 25 km tätig."
+        answer: "Wir sind in München und Umgebung im Umkreis von 5 km tätig."
       },
       {
         question: "Wie läuft die erste Kontaktaufnahme ab?",
@@ -92,7 +154,7 @@ const mainPagesContent: Record<string, PageContent> = {
   },
   "/leistungen": {
     h1: "Leistungen – Komplettsanierung von Haus und Wohnung aus einer Hand",
-    intro: "Renodex koordiniert die Sanierung und Renovierung von Haus und Wohnung in München und Umgebung (25 km Radius) aus einer Hand: Elektro, Sanitär, Heizung, Wärmepumpe, Photovoltaik, Bodenverlegung, Malerarbeiten, Türen, Mauerwerksabdichtung sowie Asbestsanierung. Ein Ansprechpartner koordiniert alle Gewerke, statt dass Sie selbst mehrere Handwerksbetriebe abstimmen müssen.",
+    intro: "Renodex koordiniert die Sanierung und Renovierung von Haus und Wohnung in München und Umgebung (5 km Radius) aus einer Hand: Elektro, Sanitär, Heizung, Wärmepumpe, Photovoltaik, Bodenverlegung, Malerarbeiten, Türen, Mauerwerksabdichtung sowie Asbestsanierung. Ein Ansprechpartner koordiniert alle Gewerke, statt dass Sie selbst mehrere Handwerksbetriebe abstimmen müssen.",
     sections: [
       {
         heading: "Warum ein Partnernetzwerk statt viele Einzelbetriebe?",
@@ -128,7 +190,7 @@ const mainPagesContent: Record<string, PageContent> = {
       },
       {
         question: "In welchem Gebiet ist Renodex tätig?",
-        answer: "Wir sind in München und Umgebung im Umkreis von 25 km tätig."
+        answer: "Wir sind in München und Umgebung im Umkreis von 5 km tätig."
       }
     ]
   },
@@ -194,7 +256,7 @@ const mainPagesContent: Record<string, PageContent> = {
       },
       {
         question: "In welchem Gebiet ist Renodex tätig?",
-        answer: "Wir sind in München und Umgebung im Umkreis von 25 km tätig."
+        answer: "Wir sind in München und Umgebung im Umkreis von 5 km tätig."
       }
     ]
   },
@@ -380,7 +442,6 @@ const districts: DistrictData[] = [
   { slug: "ismaning", name: "Ismaning", isCity: true, localInfo: "Ismaning nördlich von München ist ein Medienstandort mit modernen Bürogebäuden und gewachsenen Wohngebieten.", commonIssues: ["Komplettsanierung bei Eigentumsübernahme", "Bodenverlegung nach Entkernung", "Elektroinstallation nach aktuellem Standard"] },
   { slug: "oberschleissheim", name: "Oberschleißheim", isCity: true, localInfo: "Oberschleißheim ist bekannt für das Schloss Schleißheim und liegt nördlich von München mit vielen Wohnsiedlungen.", commonIssues: ["Wärmepumpen-Nachrüstung", "Photovoltaik-Installation", "Energetische Modernisierung"] },
   { slug: "vaterstetten", name: "Vaterstetten", isCity: true, localInfo: "Vaterstetten östlich von München ist eine der größten Gemeinden im Landkreis Ebersberg mit vielen Einfamilienhäusern.", commonIssues: ["Mauerwerksabdichtung bei Altbauten", "Türenaustausch", "Sanitärinstallation im Bad"] },
-  { slug: "poing", name: "Poing", isCity: true, localInfo: "Poing östlich von München wächst stark mit familienfreundlichen Siedlungen.", commonIssues: ["Sanierungsbedarf bei älterer Haustechnik", "Elektro- und Sanitärinstallation im Altbau", "Energetische Sanierung"] },
   { slug: "olching", name: "Olching", isCity: true, localInfo: "Olching westlich von München liegt an der Amper.", commonIssues: ["Badsanierung in bestehenden Wohnungen", "Modernisierung der Heizungsanlage", "Malerarbeiten nach Umbau"] },
   { slug: "groebenzell", name: "Gröbenzell", isCity: true, localInfo: "Gröbenzell liegt direkt westlich von München und ist eine kompakte Wohngemeinde mit vielen Einfamilienhäusern.", commonIssues: ["Komplettsanierung bei Eigentumsübernahme", "Bodenverlegung nach Entkernung", "Elektroinstallation nach aktuellem Standard"] },
   { slug: "kirchheim", name: "Kirchheim", isCity: true, localInfo: "Kirchheim bei München östlich der Landeshauptstadt ist eine wachsende Gemeinde mit gewachsenen Ortsteilen.", commonIssues: ["Wärmepumpen-Nachrüstung", "Photovoltaik-Installation", "Energetische Modernisierung"] },
@@ -560,7 +621,7 @@ export function generateSSRContent(content: PageContent): string {
   html += `<div style="border-top:1px solid #3f3f46;padding-top:10px;margin-bottom:10px;">`;
   html += `<p style="font-size:0.7rem;font-weight:600;text-transform:uppercase;letter-spacing:0.05em;text-align:center;margin-bottom:4px;">Münchner Umland</p>`;
   html += `<div style="display:flex;flex-wrap:wrap;justify-content:center;gap:2px 10px;font-size:0.7rem;">`;
-  // 25km-Whitelist München: Dachau/Starnberg/FFB/Freising/Erding/Olching verboten
+  // 5km-Whitelist München: Dachau/Starnberg/FFB/Freising/Erding/Olching verboten
   const umlandDistricts = [
     'garching','germering','ottobrunn','unterhaching',
     'unterschleissheim','haar','taufkirchen','graefelfing','planegg','pullach','gruenwald',

@@ -198,7 +198,6 @@ export default function Footer({ phoneNumber, ohneTelefon = false }: FooterProps
             <a href="/bezirk/feldkirchen" className="hover:text-white leading-5" data-testid="link-district-feldkirchen">Feldkirchen</a>
             <a href="/bezirk/neubiberg" className="hover:text-white leading-5" data-testid="link-district-neubiberg">Neubiberg</a>
             <a href="/bezirk/putzbrunn" className="hover:text-white leading-5" data-testid="link-district-putzbrunn">Putzbrunn</a>
-            <a href="/bezirk/poing" className="hover:text-white leading-5" data-testid="link-district-poing">Poing</a>
             <a href="/bezirk/dachau" className="hover:text-white leading-5" data-testid="link-district-dachau">Dachau</a>
           </nav>
         </div>

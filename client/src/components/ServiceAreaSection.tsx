@@ -41,7 +41,7 @@ export default function ServiceAreaSection(_props: ServiceAreaProps) {
                 <div>
                   <h3 className="font-semibold text-lg mb-2">Sanierung in München und Umgebung</h3>
                   <p className="text-muted-foreground">
-                    Im Umkreis von 25 km um München koordinieren wir Ihr Vorhaben vor Ort.
+                    Im Umkreis von 5 km um München koordinieren wir Ihr Vorhaben vor Ort.
                   </p>
                 </div>
               </div>

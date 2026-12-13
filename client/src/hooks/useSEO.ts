@@ -25,7 +25,7 @@ const COMPANY_SCHEMA = {
   "@id": "https://renodex.de/#organization",
   "name": "Renodex",
   "alternateName": ["Renodex München", "Renodex Sanierung"],
-  "description": "Renodex saniert Haus und Wohnung komplett aus einer Hand: Sanierung, Renovierung, Elektro, Sanitär, Heizung, Wärmepumpe, Photovoltaik, Bodenverlegung und Malerarbeiten in München und Umgebung im Umkreis von 25 km.",
+  "description": "Renodex saniert Haus und Wohnung komplett aus einer Hand: Sanierung, Renovierung, Elektro, Sanitär, Heizung, Wärmepumpe, Photovoltaik, Bodenverlegung und Malerarbeiten in München und Umgebung im Umkreis von 5 km.",
   "url": "https://renodex.de",
   "logo": "https://renodex.de/renodex-logo.png",
   "image": "https://renodex.de/images/optimized/handwerker-team-sanierung-muenchen.jpg",
@@ -45,7 +45,7 @@ const COMPANY_SCHEMA = {
   "serviceArea": {
     "@type": "GeoCircle",
     "geoMidpoint": { "@type": "GeoCoordinates", "latitude": FIRMA.lat, "longitude": FIRMA.lng },
-    "geoRadius": "25000"
+    "geoRadius": "5000"
   },
   "areaServed": [
     {
@@ -85,7 +85,7 @@ const COMPANY_SCHEMA = {
         "latitude": FIRMA.lat,
         "longitude": FIRMA.lng
       },
-      "geoRadius": 50000
+      "geoRadius": 5000
     }
   ],
   "openingHours": ["Mo-Fr 08:00-16:30", "Sa 10:00-14:00"],

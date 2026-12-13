@@ -321,7 +321,7 @@ export default function SanierungReparatur() {
 
               <p className="text-muted-foreground leading-relaxed">
                 Als Partnernetzwerk berät Renodex Familien und Paare in München
-                und Umgebung im Umkreis von 25 km ehrlich zu Reparatur und Sanierung – von Schwabing über
+                und Umgebung im Umkreis von 5 km ehrlich zu Reparatur und Sanierung – von Schwabing über
                 Bogenhausen und Sendling bis nach Pasing, Laim und Obermenzing, ebenso im Umland wie
                 Grünwald, Puchheim, Germering und Garching.
               </p>

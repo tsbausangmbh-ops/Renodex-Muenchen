@@ -550,18 +550,7 @@ const baseDistricts: DistrictConfigBase[] = [
     heroSubheadline: "Sanierungsbedarf in Vaterstetten? Als Partnernetzwerk koordinieren wir alle Gewerke für Sie – von der digitalen Erstberatung bis zur Abnahme.",
     localInfo: "Vaterstetten gilt seit der Bahnanbindung 1871 als Gartenstadt mit großzügig bebauten Grundstücken und viel Grün – ein Charakter, der bis heute die Einfamilienhausgebiete prägt.",
     commonIssues: ["Badsanierung", "Bodenverlegung", "Energetische Sanierung"],
-    nearbyDistricts: ["haar", "poing", "kirchheim"],
-    isCity: true
-  },
-  {
-    slug: "poing",
-    name: "Poing",
-    fullName: "Poing",
-    heroHeadline: "Renodex in Poing – Sanierung aus einer Hand",
-    heroSubheadline: "Sanierungsbedarf in Poing? Als Partnernetzwerk koordinieren wir alle Gewerke für Sie – von der digitalen Erstberatung bis zur Abnahme.",
-    localInfo: "Poing ist eine der am stärksten gewachsenen Gemeinden im Münchner Osten: Seit 1990 hat sich die Einwohnerzahl mehr als verdoppelt, vor allem durch neue Wohngebiete nördlich der Bahnlinie.",
-    commonIssues: ["Trockenbau/Innenausbau", "Elektroinstallation", "Badsanierung"],
-    nearbyDistricts: ["vaterstetten", "kirchheim", "haar"],
+    nearbyDistricts: ["haar", "kirchheim"],
     isCity: true
   },
   {

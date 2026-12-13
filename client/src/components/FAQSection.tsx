@@ -4,6 +4,7 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
+import type { ReactNode } from "react";
 import { HelpCircle, MapPin, Clock, Shield, Coins, Mail, Wrench, Home } from "lucide-react";
 
 const faqItems = [
@@ -35,7 +36,7 @@ const faqItems = [
   {
     icon: MapPin,
     question: "In welchen Gebieten um München sind Sie tätig?",
-    answer: "Wir arbeiten in ganz München und im Umkreis von bis zu 25 km: München-Allach, Untermenzing, Pasing, Obermenzing, Moosach, Bogenhausen, Schwabing, Sendling sowie Grünwald, Puchheim, Gräfelfing, Planegg, Germering, Unterschleißheim, Garching, Ottobrunn und Haar."
+    answer: "Wir arbeiten in ganz München und im Umkreis von bis zu 5 km: München-Allach, Untermenzing, Pasing, Obermenzing, Moosach, Bogenhausen, Schwabing, Sendling sowie Grünwald, Puchheim, Gräfelfing, Planegg, Germering, Unterschleißheim, Garching, Ottobrunn und Haar."
   },
   {
     icon: Mail,
@@ -44,19 +45,19 @@ const faqItems = [
   },
 ];
 
-export default function FAQSection() {
+export default function FAQSection({ children }: { children?: ReactNode }) {
   return (
-    <section className="bg-tiefblau py-12 md:py-16" id="faq" data-testid="section-faq">
+    <section className="bg-muted py-12 md:py-16" id="faq" data-testid="section-faq">
       <div className="max-w-7xl mx-auto px-4">
         <div className="text-center mb-4">
-          <div className="inline-flex items-center gap-1.5 bg-tiefblau/10 px-2 py-1 rounded-full text-xs font-medium mb-2">
+          <div className="inline-flex items-center gap-1.5 bg-card px-2 py-1 rounded-full text-xs font-medium mb-2">
             <HelpCircle className="w-3 h-3 text-marine" />
             Häufige Fragen
           </div>
-          <h2 className="text-xl md:text-2xl font-bold mb-2 text-white">
+          <h2 className="text-3xl md:text-4xl font-bold mb-2">
             FAQ – Sanierung & Renovierung München
           </h2>
-          <p className="text-white/70 text-sm">
+          <p className="text-muted-foreground">
             Fragen zu <strong>Ablauf</strong>, <strong>Kosten</strong> und <strong>Gewerken</strong>.
           </p>
         </div>
@@ -67,27 +68,28 @@ export default function FAQSection() {
               key={index}
               value={`item-${index}`}
               data-testid={`faq-item-${index}`}
-              className="border border-white/15 rounded-md px-3 bg-zinc-800"
+              className="border rounded-md px-3 bg-card"
             >
-              <AccordionTrigger className="text-xs hover:no-underline py-3 gap-2 text-white">
+              <AccordionTrigger className="text-sm hover:no-underline py-3 gap-2">
                 <div className="flex items-center gap-2 text-left">
                   <item.icon className="w-3 h-3 text-marine flex-shrink-0" />
                   <span className="font-medium">{item.question}</span>
                 </div>
               </AccordionTrigger>
-              <AccordionContent className="text-white/70 text-xs pb-3 leading-relaxed">
+              <AccordionContent className="text-muted-foreground text-sm pb-3 leading-relaxed">
                 {item.answer}
               </AccordionContent>
             </AccordionItem>
           ))}
         </Accordion>
 
-        <div className="mt-4 text-center text-xs text-white/70">
+        <div className="mt-4 text-center text-sm text-muted-foreground">
           <p>
             Mehr Fragen?
-            <a href="/faq" className="text-orange-300 underline underline-offset-2 ml-1 inline-flex items-center min-h-11">Vollständige FAQ</a>
+            <a href="/faq" className="text-primary underline underline-offset-2 ml-1 inline-flex items-center min-h-11">Vollständige FAQ</a>
           </p>
         </div>
+        {children}
       </div>
     </section>
   );

@@ -3,8 +3,8 @@ import { MapPin, Users, ShieldCheck, UserCheck } from "lucide-react";
 const features = [
   {
     icon: MapPin,
-    title: "25 km Radius München",
-    description: "Renodex ist für Sie in München und im gesamten Umland im Umkreis von 25 km vor Ort.",
+    title: "5 km Radius München",
+    description: "Renodex ist für Sie in München und im gesamten Umland im Umkreis von 5 km vor Ort.",
   },
   {
     icon: Users,

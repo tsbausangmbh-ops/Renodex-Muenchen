@@ -199,7 +199,7 @@ interface DistrictTrustProps {
 function DistrictTrust({ district }: DistrictTrustProps) {
   const trustPoints = [
     { icon: ThumbsUp, value: "1", label: "Ansprechpartner", subtext: "Für alle Gewerke" },
-    { icon: Star, value: "25 km", label: "Einzugsgebiet", subtext: "München & Umgebung" }
+    { icon: Star, value: "5 km", label: "Einzugsgebiet", subtext: "München & Umgebung" }
   ];
 
   return (

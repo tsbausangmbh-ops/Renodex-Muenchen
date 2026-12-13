@@ -43,9 +43,14 @@ interface FormData extends KundenartDaten {
 
 interface ContactFormProps {
   phoneNumber: string;
+  /** Startseite: innerhalb der Anfrage-Sektion, ohne eigene <section> und ohne eigene id. */
+  eingebettet?: boolean;
+  /** Betreff aus der Leistungswahl der Startseite. */
+  vorgabeBetreff?: string;
 }
 
-export default function ContactForm({ phoneNumber }: ContactFormProps) {
+export default function ContactForm({ phoneNumber, eingebettet = false, vorgabeBetreff }: ContactFormProps) {
+  const Huelle = (eingebettet ? "div" : "section") as "section";
   const [formData, setFormData] = useState<FormData>({
     subject: "",
     message: "",
@@ -80,6 +85,10 @@ export default function ContactForm({ phoneNumber }: ContactFormProps) {
   const geoeffnetUm = useRef(Date.now());
   useEffect(() => { geoeffnetUm.current = Date.now(); }, []);
   const { toast } = useToast();
+
+  useEffect(() => {
+    if (vorgabeBetreff) setFormData(prev => ({ ...prev, subject: vorgabeBetreff }));
+  }, [vorgabeBetreff]);
 
   const handleInputChange = (field: string, value: string) => {
     setFormData(prev => ({ ...prev, [field]: value }));
@@ -235,7 +244,7 @@ export default function ContactForm({ phoneNumber }: ContactFormProps) {
 
   if (isSubmitted) {
     return (
-      <section className="bg-zinc-900 py-12 md:py-16" id="kontakt" data-testid="section-contact">
+      <Huelle className={eingebettet ? "" : "bg-zinc-900 py-12 md:py-16"} id={eingebettet ? undefined : "kontakt"} data-testid="section-contact">
         <div className="max-w-7xl mx-auto px-4">
           <Card className="border-green-500/30 bg-green-50/50 dark:bg-green-950/20">
             <CardContent className="p-8 text-center">
@@ -257,12 +266,12 @@ export default function ContactForm({ phoneNumber }: ContactFormProps) {
             </CardContent>
           </Card>
         </div>
-      </section>
+      </Huelle>
     );
   }
 
   return (
-    <section ref={bereichRef} className="bg-zinc-900 py-12 md:py-16" id="kontakt" data-testid="section-contact">
+    <Huelle ref={bereichRef} className={eingebettet ? "" : "bg-zinc-900 py-12 md:py-16"} id={eingebettet ? undefined : "kontakt"} data-testid="section-contact">
       <div className="max-w-7xl mx-auto px-4">
         <div className="text-center mb-6">
           <h2 className="text-2xl md:text-3xl font-bold mb-2 text-white">Digitale Erstberatung anfragen</h2>
@@ -292,8 +301,8 @@ export default function ContactForm({ phoneNumber }: ContactFormProps) {
           <CardContent className="p-6 md:p-8 space-y-6" role="form" aria-label="Anfrageformular" data-testid="form-kontakt">
 
             <div>
-              <label className="block text-sm font-medium mb-2">Betreff *</label>
-              <Input
+              <label htmlFor="kontakt-feld-1" className="block text-sm font-medium mb-2">Betreff *</label>
+              <Input id="kontakt-feld-1"
                 type="text"
                 value={formData.subject}
                 onChange={(e) => handleInputChange("subject", e.target.value)}
@@ -306,8 +315,8 @@ export default function ContactForm({ phoneNumber }: ContactFormProps) {
             </div>
 
             <div>
-              <label className="block text-sm font-medium mb-2">Kurze Beschreibung Ihres Vorhabens (optional)</label>
-              <Textarea
+              <label htmlFor="kontakt-feld-2" className="block text-sm font-medium mb-2">Kurze Beschreibung Ihres Vorhabens (optional)</label>
+              <Textarea id="kontakt-feld-2"
                 value={formData.message}
                 onChange={(e) => handleInputChange("message", e.target.value)}
                 placeholder="z.B. was saniert werden soll, besondere Wünsche..."
@@ -456,8 +465,8 @@ export default function ContactForm({ phoneNumber }: ContactFormProps) {
               </div>
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-sm font-medium mb-2">Vorname *</label>
-                  <Input
+                  <label htmlFor="kontakt-feld-3" className="block text-sm font-medium mb-2">Vorname *</label>
+                  <Input id="kontakt-feld-3"
                     type="text"
                     value={formData.firstName}
                     onChange={(e) => handleInputChange("firstName", e.target.value)}
@@ -469,8 +478,8 @@ export default function ContactForm({ phoneNumber }: ContactFormProps) {
                   {feldFehler("firstName")}
                 </div>
                 <div>
-                  <label className="block text-sm font-medium mb-2">Nachname *</label>
-                  <Input
+                  <label htmlFor="kontakt-feld-4" className="block text-sm font-medium mb-2">Nachname *</label>
+                  <Input id="kontakt-feld-4"
                     type="text"
                     value={formData.lastName}
                     onChange={(e) => handleInputChange("lastName", e.target.value)}
@@ -483,8 +492,8 @@ export default function ContactForm({ phoneNumber }: ContactFormProps) {
                 </div>
               </div>
               <div>
-                <label className="block text-sm font-medium mb-2">Telefon *</label>
-                <Input
+                <label htmlFor="kontakt-feld-5" className="block text-sm font-medium mb-2">Telefon *</label>
+                <Input id="kontakt-feld-5"
                   type="tel"
                   value={formData.phone}
                   onChange={(e) => handleInputChange("phone", e.target.value)}
@@ -496,8 +505,8 @@ export default function ContactForm({ phoneNumber }: ContactFormProps) {
                 {feldFehler("phone")}
               </div>
               <div>
-                <label className="block text-sm font-medium mb-2">E-Mail *</label>
-                <Input
+                <label htmlFor="kontakt-feld-6" className="block text-sm font-medium mb-2">E-Mail *</label>
+                <Input id="kontakt-feld-6"
                   type="email"
                   value={formData.email}
                   onChange={(e) => handleInputChange("email", e.target.value)}
@@ -509,8 +518,8 @@ export default function ContactForm({ phoneNumber }: ContactFormProps) {
                 {feldFehler("email")}
               </div>
               <div>
-                <label className="block text-sm font-medium mb-2">Straße und Hausnummer *</label>
-                <AddressAutocomplete
+                <label htmlFor="kontakt-strasse" className="block text-sm font-medium mb-2">Straße und Hausnummer *</label>
+                <AddressAutocomplete id="kontakt-strasse"
                   value={formData.address}
                   onChange={(val) => handleInputChange("address", val)}
                   onSelect={(parts) => {
@@ -526,8 +535,8 @@ export default function ContactForm({ phoneNumber }: ContactFormProps) {
               </div>
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-sm font-medium mb-2">PLZ *</label>
-                  <Input
+                  <label htmlFor="kontakt-feld-7" className="block text-sm font-medium mb-2">PLZ *</label>
+                  <Input id="kontakt-feld-7"
                     type="text"
                     value={formData.postalCode}
                     onChange={(e) => handleInputChange("postalCode", e.target.value)}
@@ -539,8 +548,8 @@ export default function ContactForm({ phoneNumber }: ContactFormProps) {
                   {feldFehler("postalCode")}
                 </div>
                 <div>
-                  <label className="block text-sm font-medium mb-2">Ort *</label>
-                  <Input
+                  <label htmlFor="kontakt-feld-8" className="block text-sm font-medium mb-2">Ort *</label>
+                  <Input id="kontakt-feld-8"
                     type="text"
                     value={formData.city}
                     onChange={(e) => handleInputChange("city", e.target.value)}
@@ -557,10 +566,10 @@ export default function ContactForm({ phoneNumber }: ContactFormProps) {
 
             <div className="space-y-4 pt-2 border-t">
               <div>
-                <label className="block text-sm font-medium mb-1">Bauvorhaben-Adresse (falls abweichend von Ihrer Adresse)</label>
+                <label htmlFor="kontakt-objekt-strasse" className="block text-sm font-medium mb-1">Bauvorhaben-Adresse (falls abweichend von Ihrer Adresse)</label>
                 <p className="text-xs text-muted-foreground mb-2">Nur ausfüllen, wenn die Sanierung an einer anderen Adresse stattfindet.</p>
                 <div className="mb-3">
-                  <AddressAutocomplete
+                  <AddressAutocomplete id="kontakt-objekt-strasse"
                     value={formData.objektAddress}
                     onChange={(val) => handleInputChange("objektAddress", val)}
                     onSelect={(parts) => {
@@ -574,8 +583,8 @@ export default function ContactForm({ phoneNumber }: ContactFormProps) {
                 </div>
                 <div className="grid grid-cols-2 gap-3">
                   <div>
-                    <label className="block text-sm font-medium mb-2">PLZ</label>
-                    <Input
+                    <label htmlFor="kontakt-feld-9" className="block text-sm font-medium mb-2">PLZ</label>
+                    <Input id="kontakt-feld-9"
                       type="text"
                       value={formData.objektPostalCode}
                       onChange={(e) => handleInputChange("objektPostalCode", e.target.value)}
@@ -584,8 +593,8 @@ export default function ContactForm({ phoneNumber }: ContactFormProps) {
                     />
                   </div>
                   <div>
-                    <label className="block text-sm font-medium mb-2">Ort</label>
-                    <Input
+                    <label htmlFor="kontakt-feld-10" className="block text-sm font-medium mb-2">Ort</label>
+                    <Input id="kontakt-feld-10"
                       type="text"
                       value={formData.objektCity}
                       onChange={(e) => handleInputChange("objektCity", e.target.value)}
@@ -637,6 +646,6 @@ export default function ContactForm({ phoneNumber }: ContactFormProps) {
           </CardContent>
         </Card>
       </div>
-    </section>
+    </Huelle>
   );
 }

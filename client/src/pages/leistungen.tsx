@@ -43,7 +43,7 @@ export default function Leistungen() {
             <p className="text-lg text-white/85 leading-relaxed max-w-2xl mb-8">
               Haus sanieren in München heißt oft, viele Gewerke zu verbinden: Sanierung, Renovierung, Elektro, Sanitär, Heizung, Wärmepumpe, Photovoltaik, Böden, Malerarbeiten
               und Fassade – Renodex koordiniert alle Gewerke einer Sanierung in München und Umgebung (u.a. Puchheim, Untermenzing) im
-              Umkreis von 25 km, damit Sie nur einen Ansprechpartner brauchen.
+              Umkreis von 5 km, damit Sie nur einen Ansprechpartner brauchen.
             </p>
             <a href="mailto:info@renodex.de" data-testid="link-hero-email">
               <Button size="lg" className="btn-glanz gap-2">

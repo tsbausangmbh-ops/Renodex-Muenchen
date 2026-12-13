@@ -330,7 +330,7 @@ export default function HeizungAusfall() {
 
               <p className="text-muted-foreground leading-relaxed">
                 Als Partnernetzwerk ist Renodex Ihr Ansprechpartner für
-                Heizungsprobleme in München und Umgebung im Umkreis von 25 km – von Schwabing über
+                Heizungsprobleme in München und Umgebung im Umkreis von 5 km – von Schwabing über
                 Bogenhausen und Sendling bis nach Pasing, Laim und Obermenzing, ebenso im Umland wie
                 Grünwald, Puchheim, Germering und Garching. Eine Heizungssanierung ist oft nur ein Teil eines
                 größeren Vorhabens – wir koordinieren auf Wunsch auch weitere Gewerke wie Sanitär oder Elektro

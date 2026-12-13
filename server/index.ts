@@ -168,6 +168,8 @@ app.use((req, res, next) => {
 const redirects: Record<string, string> = {
   // Alte URL-Strukturen
   '/index.html': '/',
+  // 13.12.2026: Poing liegt mehr als 5 km ab Stadtgrenze
+  '/bezirk/poing': '/',
   '/home': '/',
   '/startseite': '/',
   '/start': '/',

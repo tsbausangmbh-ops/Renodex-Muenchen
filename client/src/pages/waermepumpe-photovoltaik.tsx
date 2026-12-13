@@ -78,7 +78,7 @@ export default function WaermepumpePhotovoltaikPage() {
               automatisch zu jedem Gebäude. Renodex prüft Dämmstandard, Dachfläche und
               Heizlast vor Ort und berät ehrlich, bevor eine Entscheidung ansteht – als Teil der
               Komplettsanierung von Haus und Wohnung aus einer Hand, München und Umgebung im
-              Umkreis von 25 km.
+              Umkreis von 5 km.
             </p>
             <div className="mt-8">
               <a href="mailto:info@renodex.de" data-testid="link-email-hero">

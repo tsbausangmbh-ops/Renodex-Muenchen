@@ -1,19 +1,14 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { useSEO } from "@/hooks/useSEO";
 import Header from "@/components/Header";
 import HeroSection from "@/components/HeroSection";
 import KvRechner from "@/components/KvRechner";
-import CompactDiagnose from "@/components/CompactDiagnose";
-import ServiceCards from "@/components/ServiceCards";
-import ServiceDetails from "@/components/ServiceDetails";
-import TrustSection from "@/components/TrustSection";
 import FAQSection from "@/components/FAQSection";
-import ServiceAreaSection from "@/components/ServiceAreaSection";
 import ContactForm from "@/components/ContactForm";
 import Footer from "@/components/Footer";
 import Weiterlesen from "@/components/Weiterlesen";
 import FloatingCallButton from "@/components/FloatingCallButton";
-import AnimatedSection from "@/components/AnimatedSection";
+import { StartLage, StartLeistungen, StartAblauf, StartVertrauen } from "@/components/StartTrichter";
 import { mainPagesKeywords } from "@/content/mainPages";
 
 const PHONE_NUMBER = "+49 89 381684766";
@@ -29,60 +24,79 @@ export default function Home() {
     geoPlacename: "München"
   });
 
-  useEffect(() => {
-    if (window.location.hash === "#kontakt") {
-      setTimeout(() => {
-        const contactSection = document.getElementById("kontakt");
-        contactSection?.scrollIntoView({ behavior: "smooth" });
-      }, 100);
-    }
-  }, []);
+  // Anfrage-Sektion: Formular (Standard) oder KV-Rechner (#kv-rechner). Beide bleiben geladen, Eingaben gehen nicht verloren.
+  const [weg, setWeg] = useState<"anfrage" | "rechner">("anfrage");
+  const [betreff, setBetreff] = useState<string>();
 
   const scrollToContact = () => {
-    const contactSection = document.getElementById("kontakt");
-    contactSection?.scrollIntoView({ behavior: "smooth" });
+    document.getElementById("kontakt")?.scrollIntoView({ behavior: "smooth" });
   };
+
+  const anfragen = (thema?: string) => {
+    if (thema) setBetreff(thema);
+    setWeg("anfrage");
+    scrollToContact();
+  };
+
+  useEffect(() => {
+    // Drei Farben nur auf der Startseite (index.css, body.start-3f), auch für Chat-Reiter und Dialoge
+    document.body.classList.add("start-3f");
+    return () => document.body.classList.remove("start-3f");
+  }, []);
+
+  useEffect(() => {
+    const zumAnker = () => {
+      const anker = window.location.hash;
+      if (!["#kontakt", "#sanierungscheck", "#kv-rechner"].includes(anker)) return;
+      setWeg(anker === "#kv-rechner" ? "rechner" : "anfrage");
+      setTimeout(scrollToContact, 100);
+    };
+    zumAnker();
+    window.addEventListener("hashchange", zumAnker);
+    return () => window.removeEventListener("hashchange", zumAnker);
+  }, []);
+
+  const reiter = (wert: "anfrage" | "rechner", text: string) => (
+    <button
+      type="button"
+      aria-pressed={weg === wert}
+      onClick={() => setWeg(wert)}
+      className={`min-h-11 rounded-md px-4 py-2 font-bold border-2 ${weg === wert ? "bg-primary border-primary text-white" : "border-white/40 text-white"}`}
+      data-testid={`button-weg-${wert}`}
+    >
+      {text}
+    </button>
+  );
 
   return (
     <div className="min-h-screen bg-background" data-testid="page-home">
       <Header phoneNumber={PHONE_NUMBER} />
 
       <main>
-        <HeroSection
-          phoneNumber={PHONE_NUMBER}
-          onRequestQuote={scrollToContact}
-        />
-        {/* Nr. 1968 (Betreiber 05.11.2026): „Sanierung, Renovierung und Komplettsanierung aus einer Hand“ direkt unter dem Hero */}
-        <ServiceDetails onContact={scrollToContact} />
-        {/* Ziel 1965: KV-Rechner wie 089cleaner.de (Schritte, KV mit Preis, Versand) · Nr. 1967 (Betreiber 05.11.2026):
-            Upload-Funnel „Wir sind digital angekommen!“ von der Startseite entfernt, bleibt auf den Leistungsseiten */}
-        <KvRechner />
-        <CompactDiagnose
-          onContactClick={scrollToContact}
-          phoneNumber={PHONE_NUMBER}
-        />
-        <AnimatedSection>
-          <ServiceCards />
-        </AnimatedSection>
-        {/* Nr. 1969 (Betreiber 05.11.2026): NLPSection „Sanierung und Renovierung – aus einer Hand.“ von der Startseite
-            entfernt; Trust vor About, damit Hell/Dunkel wechselt (fehler_3_layout) */}
-        <AnimatedSection delay={0.1}>
-          <TrustSection />
-        </AnimatedSection>
-        <div id="kontakt">
-          <AnimatedSection delay={0.1}>
-            <ContactForm phoneNumber={PHONE_NUMBER} />
-          </AnimatedSection>
-        </div>
-        {/* Nr. 1970 (Betreiber 05.11.2026): FAQ eine Sektion nach unten, nach dem Kontaktformular */}
-        <AnimatedSection delay={0.1}>
-          <FAQSection />
-        </AnimatedSection>
-        {/* Nr. 1971 (Betreiber 05.11.2026): AboutSection „Eine Sanierung, vier Gewerke, ein Kopfzerbrechen?“ entfernt */}
-        <AnimatedSection delay={0.1}>
-          <ServiceAreaSection phoneNumber={PHONE_NUMBER} />
-        </AnimatedSection>
-        <Weiterlesen seite="/" hintergrund="bg-background" />
+        {/* 7 Sektionen: Nutzen, Lage, Leistungswahl, Ablauf, Vertrauen, FAQ, Anfrage */}
+        <HeroSection phoneNumber={PHONE_NUMBER} onRequestQuote={() => anfragen()} />
+        <StartLage onAnfragen={anfragen} />
+        <StartLeistungen onAnfragen={anfragen} />
+        <StartAblauf onAnfragen={anfragen} />
+        <StartVertrauen />
+        <FAQSection>
+          <Weiterlesen seite="/" eingebettet />
+        </FAQSection>
+        <section className="bg-zinc-900 anthrazit-glanz py-12 md:py-16" id="kontakt" data-testid="section-anfrage">
+          <span id="sanierungscheck" />
+          <div className="max-w-7xl mx-auto px-4">
+            <div className="flex flex-col sm:flex-row justify-center gap-3 mb-8">
+              {reiter("anfrage", "Problem schildern")}
+              {reiter("rechner", "Kosten vorab berechnen")}
+            </div>
+          </div>
+          <div hidden={weg !== "anfrage"}>
+            <ContactForm phoneNumber={PHONE_NUMBER} eingebettet vorgabeBetreff={betreff} />
+          </div>
+          <div hidden={weg !== "rechner"}>
+            <KvRechner />
+          </div>
+        </section>
       </main>
 
       <Footer phoneNumber={PHONE_NUMBER} ohneTelefon />

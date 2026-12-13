@@ -137,7 +137,7 @@ const COMPANY_SCHEMA = {
     { "@type": "City", "name": "Putzbrunn" },
     { "@type": "City", "name": "Ottobrunn" },
     { "@type": "City", "name": "Unterhaching" },
-    { "@type": "GeoCircle", "geoMidpoint": { "@type": "GeoCoordinates", "latitude": FIRMA.lat, "longitude": FIRMA.lng }, "geoRadius": 25000 }
+    { "@type": "GeoCircle", "geoMidpoint": { "@type": "GeoCoordinates", "latitude": FIRMA.lat, "longitude": FIRMA.lng }, "geoRadius": 5000 }
   ],
   "openingHoursSpecification": [
     { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "08:00", "closes": "16:30" },
@@ -156,7 +156,7 @@ const LOCAL_BUSINESS_SCHEMA = {
   "@type": "LocalBusiness",
   "@id": "https://renodex.de/#localbusiness",
   "name": "Renodex - Partnernetzwerk für Komplettsanierung München",
-  "description": "Renodex ist Ihr Partnernetzwerk für die Komplettsanierung von Haus und Wohnung aus einer Hand: Sanierung, Renovierung, Elektro, Sanitär, Heizung, Wärmepumpe, Photovoltaik und weitere Gewerke in München und Umgebung (25 km Radius).",
+  "description": "Renodex ist Ihr Partnernetzwerk für die Komplettsanierung von Haus und Wohnung aus einer Hand: Sanierung, Renovierung, Elektro, Sanitär, Heizung, Wärmepumpe, Photovoltaik und weitere Gewerke in München und Umgebung (5 km Radius).",
   "url": "https://renodex.de",
   "telephone": "+49 89 381684766",
   "email": "info@renodex.de",
@@ -459,7 +459,7 @@ function generateBreadcrumbSchema(path: string): object {
       "unterschleissheim": "Unterschleißheim", "unterhaching": "Unterhaching",
       "haar": "Haar", "taufkirchen": "Taufkirchen", "graefelfing": "Gräfelfing",
       "planegg": "Planegg", "pullach": "Pullach", "gruenwald": "Grünwald", "ismaning": "Ismaning",
-      "oberschleissheim": "Oberschleißheim", "vaterstetten": "Vaterstetten", "poing": "Poing",
+      "oberschleissheim": "Oberschleißheim", "vaterstetten": "Vaterstetten",
       "olching": "Olching", "groebenzell": "Gröbenzell", "kirchheim": "Kirchheim",
       "aschheim": "Aschheim", "feldkirchen": "Feldkirchen", "neubiberg": "Neubiberg", "putzbrunn": "Putzbrunn", "dachau": "Dachau"
     };
@@ -595,7 +595,7 @@ const DEFAULT_OG_IMAGE_ALT = "Handwerkerteam für Sanierung und Renovierung vor 
 const mainPages: Record<string, PageSEO> = {
   "/": {
     title: "Renodex München ✓ Komplettsanierung Haus & Wohnung",
-    description: "Renodex München: Komplettsanierung von Haus und Wohnung aus einer Hand – Sanitär, Heizung, Elektro, Wärmepumpe, Photovoltaik. München, 25 km Radius.",
+    description: "Renodex München: Komplettsanierung von Haus und Wohnung aus einer Hand – Sanitär, Heizung, Elektro, Wärmepumpe, Photovoltaik. München, 5 km Radius.",
     canonical: BASE_URL,
     keywords: "Komplettsanierung München, Haussanierung, Wohnungssanierung, Renovierung, Sanitär, Heizung, Elektro, Wärmepumpe, Photovoltaik, Partnernetzwerk",
     geoRegion: "DE-BY",
@@ -612,7 +612,7 @@ const mainPages: Record<string, PageSEO> = {
   },
   "/leistungen": {
     title: "Leistungen – Komplettsanierung Haus & Wohnung | Renodex",
-    description: "Renodex bietet Komplettsanierung, Renovierung, Badsanierung, Elektro, Sanitär, Heizung und mehr aus einer Hand. München und Umgebung, 25 km Radius.",
+    description: "Renodex bietet Komplettsanierung, Renovierung, Badsanierung, Elektro, Sanitär, Heizung und mehr aus einer Hand. München und Umgebung, 5 km Radius.",
     canonical: `${BASE_URL}/leistungen`,
     keywords: "Komplettsanierung München, Haussanierung, Wohnungssanierung, Badsanierung, Elektroinstallation, Sanitärinstallation, Heizungsinstallation, Wärmepumpe, Photovoltaik, Partnernetzwerk",
     geoRegion: "DE-BY",
@@ -815,7 +815,6 @@ const districts: DistrictMeta[] = [
   { slug: "ismaning", name: "Ismaning", metaTitle: "Ismaning Komplettsanierung | Renodex", metaDescription: "Renodex saniert Haus und Wohnung in Ismaning: Elektro, Sanitär, Heizung, Wärmepumpe, Photovoltaik. Kostenlose Erstberatung.", isCity: true, lat: 48.2275, lng: 11.6725 },
   { slug: "oberschleissheim", name: "Oberschleißheim", metaTitle: "Oberschleißheim Komplettsanierung | Renodex", metaDescription: "Renodex saniert Haus und Wohnung in Oberschleißheim: Elektro, Sanitär, Heizung, Wärmepumpe, Photovoltaik. Kostenlose Erstberatung.", isCity: true, lat: 48.2536, lng: 11.5633 },
   { slug: "vaterstetten", name: "Vaterstetten", metaTitle: "Vaterstetten Komplettsanierung | Renodex", metaDescription: "Renodex saniert Haus und Wohnung in Vaterstetten: Elektro, Sanitär, Heizung, Wärmepumpe, Photovoltaik. Kostenlose Erstberatung.", isCity: true, lat: 48.1053, lng: 11.7822 },
-  { slug: "poing", name: "Poing", metaTitle: "Poing Komplettsanierung | Renodex", metaDescription: "Renodex saniert Haus und Wohnung in Poing: Elektro, Sanitär, Heizung, Wärmepumpe, Photovoltaik. Kostenlose Erstberatung.", isCity: true, lat: 48.1694, lng: 11.8036 },
   { slug: "olching", name: "Olching", metaTitle: "Olching Komplettsanierung | Renodex", metaDescription: "Renodex saniert Haus und Wohnung in Olching: Elektro, Sanitär, Heizung, Wärmepumpe, Photovoltaik. Kostenlose Erstberatung.", isCity: true, lat: 48.2042, lng: 11.3306 },
   { slug: "groebenzell", name: "Gröbenzell", metaTitle: "Gröbenzell Komplettsanierung | Renodex", metaDescription: "Renodex saniert Haus und Wohnung in Gröbenzell: Elektro, Sanitär, Heizung, Wärmepumpe, Photovoltaik. Kostenlose Erstberatung.", isCity: true, lat: 48.1986, lng: 11.3697 },
   { slug: "kirchheim", name: "Kirchheim", metaTitle: "Kirchheim Komplettsanierung | Renodex", metaDescription: "Renodex saniert Haus und Wohnung in Kirchheim: Elektro, Sanitär, Heizung, Wärmepumpe, Photovoltaik. Kostenlose Erstberatung.", isCity: true, lat: 48.1744, lng: 11.7567 },

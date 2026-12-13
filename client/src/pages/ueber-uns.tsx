@@ -50,7 +50,7 @@ const whyChooseUs = [
   "Verbindliches Angebot nach Besichtigung, auch als Gesamtpaket",
   "Meisterpflichtige Gewerke durch eingetragene Fachfirmen",
   "Saubere Baustelle – koordiniert über den gesamten Ablauf",
-  "München und Umgebung im Umkreis von 25 km",
+  "München und Umgebung im Umkreis von 5 km",
 ];
 
 const services = [
@@ -144,7 +144,7 @@ export default function UeberUns() {
                     </li>
                     <li className="flex items-start gap-2">
                       <MapPin className="w-4 h-4 text-marine mt-0.5 shrink-0" />
-                      <span><strong>Einzugsgebiet:</strong> München und Umgebung im Umkreis von 25 km</span>
+                      <span><strong>Einzugsgebiet:</strong> München und Umgebung im Umkreis von 5 km</span>
                     </li>
                     <li className="flex items-start gap-2">
                       <MapPin className="w-4 h-4 text-marine mt-0.5 shrink-0" />
@@ -271,7 +271,7 @@ export default function UeberUns() {
                   Wo ist Renodex für Sie erreichbar?
                 </h3>
                 <p className="text-muted-foreground text-sm leading-relaxed">
-                  Unser Einzugsgebiet umfasst München und die Umgebung im Umkreis von 25 km – von den Münchner
+                  Unser Einzugsgebiet umfasst München und die Umgebung im Umkreis von 5 km – von den Münchner
                   Stadtteilen bis ins nähere Umland. Kontaktieren Sie uns digital über das Formular oder rufen Sie an,
                   um Ihr Sanierungsvorhaben zu besprechen.
                 </p>
@@ -317,7 +317,7 @@ export default function UeberUns() {
                   </ul>
                   <div className="mt-4 pt-4 border-t">
                     <p className="text-xs text-muted-foreground">
-                      <strong>Einsatzgebiet:</strong> München und Umgebung im Umkreis von 25 km
+                      <strong>Einsatzgebiet:</strong> München und Umgebung im Umkreis von 5 km
                     </p>
                   </div>
                 </div>

@@ -121,7 +121,7 @@ export default function FAQ() {
             <p className="text-lg text-white/85 leading-relaxed max-w-2xl">
               Komplettsanierung von Haus und Wohnung aus einer Hand: transparente Preise nach
               Besichtigung, ehrliche Antworten zu Kosten, Ablauf und Förderung – für München und
-              Umgebung im Umkreis von 25 km.
+              Umgebung im Umkreis von 5 km.
             </p>
             <div className="flex flex-wrap gap-2 mt-4">
               {trustBadges.map((badge, index) => (
