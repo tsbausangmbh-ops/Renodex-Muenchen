@@ -77,7 +77,7 @@ const COMPANY_SCHEMA = {
   "@id": "https://renodex.de/#organization",
   "name": "Renodex München",
   "alternateName": ["Renodex München", "Renodex Sanierung"],
-  "description": "Renodex ist Ihr Partnernetzwerk aus Fachfirmen für die Komplettsanierung von Haus und Wohnung aus einer Hand in München und Umgebung: Sanierung, Renovierung, Elektro, Sanitär, Heizung, Wärmepumpe, Photovoltaik und weitere Gewerke.",
+  "description": "Renodex ist Ihr Partnernetzwerk aus Fachfirmen für Sanitär, Heizung, Elektro und Modernisierung in München und Umgebung: Sanierung, Renovierung, Wärmepumpe, Photovoltaik und weitere Gewerke.",
   "url": "https://renodex.de",
   "logo": "https://renodex.de/renodex-logo.png",
   "image": "https://renodex.de/renodex-logo.png",
@@ -155,8 +155,8 @@ const LOCAL_BUSINESS_SCHEMA = {
   "@context": "https://schema.org",
   "@type": "LocalBusiness",
   "@id": "https://renodex.de/#localbusiness",
-  "name": "Renodex - Partnernetzwerk für Komplettsanierung München",
-  "description": "Renodex ist Ihr Partnernetzwerk für die Komplettsanierung von Haus und Wohnung aus einer Hand: Sanierung, Renovierung, Elektro, Sanitär, Heizung, Wärmepumpe, Photovoltaik und weitere Gewerke in München und Umgebung (5 km Radius).",
+  "name": "Renodex - Partnernetzwerk für Sanitär, Heizung, Elektro und Modernisierung München",
+  "description": "Renodex ist Ihr Partnernetzwerk für Sanitär, Heizung, Elektro und Modernisierung aus einer Hand: Sanierung, Renovierung, Wärmepumpe, Photovoltaik und weitere Gewerke in München und Umgebung (5 km Radius).",
   "url": "https://renodex.de",
   "telephone": "+49 89 381684766",
   "email": "info@renodex.de",
@@ -594,25 +594,25 @@ const DEFAULT_OG_IMAGE_ALT = "Handwerkerteam für Sanierung und Renovierung vor 
 
 const mainPages: Record<string, PageSEO> = {
   "/": {
-    title: "Renodex München ✓ Komplettsanierung Haus & Wohnung",
-    description: "Renodex München: Komplettsanierung von Haus und Wohnung aus einer Hand – Sanitär, Heizung, Elektro, Wärmepumpe, Photovoltaik. München, 5 km Radius.",
+    title: "Sanitär, Heizung, Elektro und Modernisierung in München",
+    description: "Sanitär, Heizung, Elektro und Modernisierung in München und 5 km Umkreis. Ein Ansprechpartner. Anfrage mit Fotos digital oder per E-Mail.",
     canonical: BASE_URL,
-    keywords: "Komplettsanierung München, Haussanierung, Wohnungssanierung, Renovierung, Sanitär, Heizung, Elektro, Wärmepumpe, Photovoltaik, Partnernetzwerk",
+    keywords: "Sanitär München, Heizung München, Elektro München, Modernisierung München, Wärmepumpe, Photovoltaik, Komplettsanierung, Partnernetzwerk",
     geoRegion: "DE-BY",
     geoPlacename: "München",
     ogType: "website"
   },
   "/ueber-uns": {
     title: "Über uns – Partnernetzwerk in München | Renodex",
-    description: "Renodex: Partnernetzwerk für Komplettsanierung von Haus und Wohnung in München. Ein Ansprechpartner für alle Gewerke.",
+    description: "Renodex: Partnernetzwerk für Sanitär, Heizung, Elektro und Modernisierung in München. Ein Ansprechpartner für alle Gewerke.",
     canonical: `${BASE_URL}/ueber-uns`,
     keywords: "Renodex, Partnernetzwerk, Komplettsanierung München, Koordination, Fachfirmen",
     geoRegion: "DE-BY",
     geoPlacename: "München"
   },
   "/leistungen": {
-    title: "Leistungen – Komplettsanierung Haus & Wohnung | Renodex",
-    description: "Renodex bietet Komplettsanierung, Renovierung, Badsanierung, Elektro, Sanitär, Heizung und mehr aus einer Hand. München und Umgebung, 5 km Radius.",
+    title: "Haus sanieren München: Sanitär, Heizung, Elektro | Renodex",
+    description: "Sanitär, Heizung, Elektro, Modernisierung, Badsanierung, Wärmepumpe und Photovoltaik: alle Leistungen von Renodex in München und 5 km Umkreis.",
     canonical: `${BASE_URL}/leistungen`,
     keywords: "Komplettsanierung München, Haussanierung, Wohnungssanierung, Badsanierung, Elektroinstallation, Sanitärinstallation, Heizungsinstallation, Wärmepumpe, Photovoltaik, Partnernetzwerk",
     geoRegion: "DE-BY",
@@ -628,7 +628,7 @@ const mainPages: Record<string, PageSEO> = {
   },
   "/ratgeber": {
     title: "Ratgeber – Sanierung und Renovierung München | Renodex",
-    description: "Praktische Tipps rund um Komplettsanierung, Renovierung und einzelne Gewerke für Haus und Wohnung in München – von Renodex.",
+    description: "Praktische Tipps zu Sanitär, Heizung, Elektro und Modernisierung für Haus und Wohnung in München – von Renodex.",
     canonical: `${BASE_URL}/ratgeber`,
     keywords: "Sanierung Ratgeber München, Renovierung Tipps, Komplettsanierung Planung, Förderung energetische Sanierung",
     geoRegion: "DE-BY",
@@ -643,8 +643,8 @@ const mainPages: Record<string, PageSEO> = {
     geoPlacename: "München"
   },
   "/faq": {
-    title: "Häufige Fragen – Komplettsanierung München | Renodex",
-    description: "Antworten auf häufige Fragen zu Ablauf, Leistungen und Förderungen bei einer Komplettsanierung von Haus oder Wohnung durch Renodex in München und Umgebung.",
+    title: "FAQ Sanierung München: Ablauf, Kosten, Förderung | Renodex",
+    description: "Häufige Fragen zu Sanitär, Heizung, Elektro und Modernisierung: Kosten, Ablauf, Förderungen. Antworten von Renodex München.",
     canonical: `${BASE_URL}/faq`,
     keywords: "Renodex FAQ, Komplettsanierung Fragen, Ablauf Sanierung, Förderung KfW BAFA",
     geoRegion: "DE-BY",
@@ -672,7 +672,7 @@ const mainPages: Record<string, PageSEO> = {
   },
   "/agb": {
     title: "AGB – Allgemeine Geschäftsbedingungen | Renodex",
-    description: "Allgemeine Geschäftsbedingungen der Renodex für Komplettsanierung und Renovierung von Haus und Wohnung in München und Umgebung.",
+    description: "Allgemeine Geschäftsbedingungen der Renodex für Sanitär, Heizung, Elektro und Modernisierung in München und Umgebung.",
     canonical: `${BASE_URL}/agb`,
     noindex: true
   },
@@ -714,7 +714,7 @@ const mainPages: Record<string, PageSEO> = {
   },
   "/sanierung-reparatur": {
     title: "Sanierung & Renovierung – Haus und Wohnung | Renodex",
-    description: "Renodex saniert und renoviert Haus und Wohnung in München und Umgebung – von der Einzelmaßnahme bis zur Komplettsanierung, koordiniert aus einer Hand.",
+    description: "Renodex saniert und renoviert Haus und Wohnung in München und Umgebung – von der Einzelmaßnahme bis zur Modernisierung, koordiniert aus einer Hand.",
     canonical: `${BASE_URL}/sanierung-reparatur`,
     keywords: "Sanierung München, Renovierung Haus Wohnung, Komplettsanierung, Renodex",
     geoRegion: "DE-BY",
@@ -839,7 +839,10 @@ function getDistrictSEO(slug: string): PageSEO | null {
   if (!district) return null;
   
   const keywords = [
-    `Komplettsanierung ${district.name}`,
+    `Sanitär ${district.name}`,
+    `Heizung ${district.name}`,
+    `Elektro ${district.name}`,
+    `Modernisierung ${district.name}`,
     `Renovierung ${district.name}`,
     `Badsanierung ${district.name}`,
     `Partnernetzwerk`

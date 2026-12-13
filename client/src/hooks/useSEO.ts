@@ -298,7 +298,7 @@ export function useSEO({ title, description, canonical, noindex, keywords, geoRe
       document.head.appendChild(districtSchemaScript);
     }
     return () => {
-      document.title = 'Renodex München – Komplettsanierung aus einer Hand';
+      document.title = 'Renodex – Sanitär, Heizung, Elektro und Modernisierung München';
       document.querySelector('meta[name="robots"][data-seo="noindex"]')?.remove();
       const districtSchemaToRemove = document.querySelector('script[type="application/ld+json"][data-seo="district"]');
       if (districtSchemaToRemove) {

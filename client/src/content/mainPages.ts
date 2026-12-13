@@ -12,7 +12,7 @@ export const mainPagesKeywords: Record<string, MainPageKeywords> = {
   home: {
     slug: "/",
     name: "Startseite",
-    mainKeyword: "Komplettsanierung München",
+    mainKeyword: "Sanitär, Heizung, Elektro und Modernisierung in München",
     secondaryKeywords: [
       "Sanierung München",
       "Renovierung München",
@@ -35,9 +35,9 @@ export const mainPagesKeywords: Record<string, MainPageKeywords> = {
       "Sanierung Kosten München",
       "Handwerker München Sanierung"
     ],
-    metaTitle: "Komplettsanierung München für Haus & Wohnung | Renodex",
-    metaDescription: "Altbausanierung, Modernisierung und Komplettsanierung in München: Sanitär, Heizung, Elektro aus einer Hand. Anfrage mit Fotos per E-Mail.",
-    keywords: "Komplettsanierung München, Sanierung München, Renovierung München, Sanitär München, Heizung München, Elektro München, Partnernetzwerk München"
+    metaTitle: "Sanitär, Heizung, Elektro und Modernisierung in München",
+    metaDescription: "Sanitär, Heizung, Elektro und Modernisierung in München und 5 km Umkreis. Ein Ansprechpartner. Anfrage mit Fotos digital oder per E-Mail.",
+    keywords: "Sanitär München, Heizung München, Elektro München, Modernisierung München, Sanierung München, Komplettsanierung München, Partnernetzwerk München"
   },
   leistungen: {
     slug: "/leistungen",
@@ -65,8 +65,8 @@ export const mainPagesKeywords: Record<string, MainPageKeywords> = {
       "Sanierung Kosten München",
       "Partnernetzwerk Sanierung München"
     ],
-    metaTitle: "Haus sanieren München: Bad, Heizung, Elektro | Renodex",
-    metaDescription: "Haus sanieren in München: Badsanierung, Bodenverlegung, Innenausbau, Heizung, Elektro und Wärmepumpe, koordiniert aus einer Hand.",
+    metaTitle: "Haus sanieren München: Sanitär, Heizung, Elektro | Renodex",
+    metaDescription: "Sanitär, Heizung, Elektro, Modernisierung, Badsanierung, Wärmepumpe und Photovoltaik: alle Leistungen von Renodex in München und 5 km Umkreis.",
     keywords: "Sanierung München, Komplettsanierung München, Sanitär München, Heizung München, Elektro München, Wärmepumpe München, Photovoltaik München"
   },
   notdienst: {
@@ -124,7 +124,7 @@ export const mainPagesKeywords: Record<string, MainPageKeywords> = {
       "Sanierung Dauer München"
     ],
     metaTitle: "FAQ Sanierung München: Ablauf, Kosten, Förderung | Renodex",
-    metaDescription: "Häufige Fragen zu Komplettsanierung, Sanitär, Heizung und Elektro: Kosten, Ablauf, Förderungen. Antworten von Renodex München.",
+    metaDescription: "Häufige Fragen zu Sanitär, Heizung, Elektro und Modernisierung: Kosten, Ablauf, Förderungen. Antworten von Renodex München.",
     keywords: "Sanierung München Preise, Komplettsanierung Kosten München, Badsanierung Preis München, Sanierung Kosten München"
   },
   kontakt: {
@@ -180,7 +180,7 @@ export const mainPagesKeywords: Record<string, MainPageKeywords> = {
       "Sanierungsunternehmen München"
     ],
     metaTitle: "Sanierungsexperte München – Partnernetzwerk | Renodex",
-    metaDescription: "Renodex: Sanierungsexperte für Komplettsanierung in München. Ein Ansprechpartner für Sanitär, Heizung, Elektro und mehr im Partnernetzwerk.",
+    metaDescription: "Renodex: Partnernetzwerk für Sanitär, Heizung, Elektro und Modernisierung in München. Ein Ansprechpartner für alle Gewerke.",
     keywords: "Renodex Partnernetzwerk München, Partnernetzwerk Sanierung München, Renodex, Sanierung Erfahrung München"
   },
   ratgeber: {
@@ -210,7 +210,7 @@ export const mainPagesKeywords: Record<string, MainPageKeywords> = {
       "Sanierung Fördermittel München"
     ],
     metaTitle: "Sanierung Ratgeber München: Bad, Heizung, Elektro | Renodex",
-    metaDescription: "Praktische Tipps zu Sanitär, Heizung, Elektro und Komplettsanierung für Haus und Wohnung in München – von Renodex.",
+    metaDescription: "Praktische Tipps zu Sanitär, Heizung, Elektro und Modernisierung für Haus und Wohnung in München – von Renodex.",
     keywords: "Sanierung Ratgeber München, wann sanieren, Renovierung Tipps, Sanitär Pflege München, Heizung Wartung München"
   },
   // Seiten, deren Title/Description bisher doppelt (Seitendatei und server/seo-tags.ts) standen: ab jetzt nur hier.
@@ -265,7 +265,7 @@ export const mainPagesKeywords: Record<string, MainPageKeywords> = {
     mainKeyword: "Komplettsanierung Ablauf München",
     secondaryKeywords: [],
     metaTitle: "Preise & Ablauf – Kostenlose Erstberatung | Renodex",
-    metaDescription: "Was kostet eine Komplettsanierung in München? Wovon die Kosten für Sanitär, Heizung und Elektro abhängen – kostenlose Erstberatung bei Renodex.",
+    metaDescription: "Was kosten Sanitär, Heizung, Elektro und Modernisierung in München? Wovon die Kosten abhängen – kostenlose Erstberatung bei Renodex.",
     keywords: "Komplettsanierung Ablauf München"
   }
 };

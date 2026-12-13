@@ -224,8 +224,8 @@ export const LEISTUNGEN_THEMEN: LeistungThema[] = [
   {
     slug: "badsanierung",
     title: "Badsanierung",
-    metaTitle: "Badsanierung München – Komplettsanierung Bad | Renodex",
-    metaDescription: "Fliesen alt, Fugen dunkel, Dusche zu eng? Renodex koordiniert Sanitär, Elektro und Fliesenleger für die Bad-Komplettsanierung in München. Fotos hochladen.",
+    metaTitle: "Badsanierung München – neues Bad mit Sanitär | Renodex",
+    metaDescription: "Fliesen alt, Fugen dunkel, Dusche zu eng? Renodex koordiniert Sanitär, Elektro und Fliesenleger für die Badsanierung in München. Fotos hochladen.",
     heroFrage: "Badsanierung in München: Was gehört zu einem neuen Bad dazu?",
     heroLead: "Die Fliesen stammen aus einer anderen Zeit, die Fugen werden dunkel, und die Wanne soll einer bodengleichen Dusche weichen. Im Bad arbeiten Sanitär, Elektro und Fliesenleger auf wenigen Quadratmetern. Eingetragene Fachfirmen führen die Arbeiten aus. Renodex koordiniert die Reihenfolge.",
     heroImage: "/images/optimized/badsanierung-armatur-montage-muenchen.webp",

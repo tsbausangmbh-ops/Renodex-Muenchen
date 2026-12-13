@@ -33,7 +33,7 @@ const BASE_URL = "https://renodex.de";
 // Hauptseiten Content - 800-1200 Wörter pro Seite
 const mainPagesContent: Record<string, PageContent> = {
   "/": {
-    h1: "Komplettsanierung München – Haus und Wohnung aus einer Hand",
+    h1: "Sanitär, Heizung, Elektro und Modernisierung in München – aus einer Hand",
     intro: "Renodex: die Problemlöser für Haus und Wohnung. Etwas tropft, streikt oder soll endlich neu werden? Sie schildern Ihr Problem einmal, wir kümmern uns um den Weg zur Lösung: von der kleinen Reparatur bis zur Komplettmodernisierung, mit einem Ansprechpartner in München.",
     sections: [
       {

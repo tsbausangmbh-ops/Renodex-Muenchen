@@ -66,7 +66,7 @@ const damageTypes = [
   {
     icon: HardHat,
     title: "Sanierung & Umbau",
-    description: "Ob Komplettsanierung, Bad oder Innenausbau – zeigen Sie uns Ihr Vorhaben, wir kalkulieren digital.",
+    description: "Ob Sanitär, Heizung, Elektro oder Modernisierung – zeigen Sie uns Ihr Vorhaben, wir kalkulieren digital.",
     urgent: false
   }
 ];

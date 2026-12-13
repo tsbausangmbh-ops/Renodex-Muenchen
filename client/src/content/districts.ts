@@ -79,8 +79,8 @@ function generateSecondaryKeywords(name: string): string[] {
 // Ortsseiten mit eigener Meta (GSC-Begriffe), alle anderen nutzen die Vorlage.
 const districtMetaOverrides: Record<string, { title: string; description: string }> = {
   gruenwald: {
-    title: "Renovierung & Komplettsanierung Grünwald | Renodex",
-    description: "Renovierung und Komplettsanierung in Grünwald: Haussanierung, Badsanierung und Trockenbau aus einer Hand. Anfrage mit Fotos per E-Mail."
+    title: "Renovierung & Modernisierung Grünwald | Renodex",
+    description: "Renovierung und Modernisierung in Grünwald: Sanitär, Heizung, Elektro, Bad und Trockenbau aus einer Hand. Anfrage mit Fotos per E-Mail."
   },
   haar: {
     title: "Sanierung Haar bei München – Renovierung & Bad | Renodex",
@@ -91,14 +91,19 @@ const districtMetaOverrides: Record<string, { title: string; description: string
 export function districtMetaTitle(base: DistrictConfigBase): string {
   const o = districtMetaOverrides[base.slug];
   if (o) return o.title;
-  return `Komplettsanierung ${base.name} – Haus & Wohnung | Renodex`;
+  return `Sanitär, Heizung, Elektro & Modernisierung ${base.name}`;
 }
 
 export function districtMetaDescription(base: DistrictConfigBase): string {
   const o = districtMetaOverrides[base.slug];
   if (o) return o.description;
   const [a, b, c] = base.commonIssues;
-  return `Komplettsanierung in ${base.fullName}: ${a}, ${b} und ${c} aus einer Hand. Anfrage mit Fotos per E-Mail.`;
+  const kern = `Sanitär, Heizung, Elektro und Modernisierung in ${base.fullName}`;
+  const lang = `${kern}: ${a}, ${b} und ${c}. Anfrage mit Fotos.`;
+  if (lang.length <= 160) return lang;
+  const mittel = `${kern}: ${a} und ${b}. Anfrage mit Fotos.`;
+  if (mittel.length <= 160) return mittel;
+  return `${kern}: ${a}. Anfrage mit Fotos per E-Mail.`;
 }
 
 function enrichDistrict(base: DistrictConfigBase): DistrictConfig {

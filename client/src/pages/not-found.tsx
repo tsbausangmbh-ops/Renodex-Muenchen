@@ -7,7 +7,7 @@ import { useSEO } from "@/hooks/useSEO";
 export default function NotFound() {
   useSEO({
     title: "Seite nicht gefunden | Renodex München",
-    description: "Die gesuchte Seite existiert nicht. Zu Renodex, Ihrem Partnernetzwerk für Komplettsanierung in München.",
+    description: "Die gesuchte Seite existiert nicht. Zu Renodex, Ihrem Partnernetzwerk für Sanitär, Heizung, Elektro und Modernisierung in München.",
     noindex: true
   });
 
