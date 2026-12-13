@@ -454,3 +454,10 @@ body.start-3f .bg-zinc-900 .bg-card .text-muted-foreground { color: hsl(210 8% 3
 body.start-3f [class*="bg-green"] { background-color: hsl(210 14% 97%); border-color: hsl(357 97% 44%); }
 body.start-3f .bg-green-500 { background-color: hsl(357 97% 44%); }
 body.start-3f [class*="text-green"] { color: hsl(210 10% 14%); }
+
+/* Betreiber 13.12.2026: Erstberatungs-Banner auf allen Seiten in dem Rot mit Glanz der Startseite */
+body [data-testid="banner-digitale-erstberatung"] {
+  --primary: 357 97% 44%;
+  --primary-border: hsl(357 97% 38%);
+  background: linear-gradient(135deg, hsl(357 97% 44%) 0%, hsl(357 97% 44%) 55%, hsl(357 97% 34%) 100%);
+}

@@ -79,7 +79,7 @@ export function StartLeistungen({ onAnfragen }: { onAnfragen: Anfragen }) {
   return (
     <section className="bg-zinc-900 anthrazit-glanz py-12 md:py-16" id="leistungen" data-testid="section-services">
       <div className="max-w-7xl mx-auto px-4">
-        <h2 className="text-3xl md:text-4xl font-bold mb-3 text-white">Sanierung, Renovierung und Komplettsanierung aus einer Hand</h2>
+        <h2 className="text-3xl md:text-4xl font-bold mb-3 text-white">Heizung, Sanitär, Elektro oder Modernisierungen aus einer Hand</h2>
         <p className="text-white/80 text-lg max-w-2xl mb-8">
           Wählen Sie, wobei wir helfen sollen. Mehrere Themen auf einmal sind kein Problem, wir koordinieren sie als einen Auftrag.
         </p>

@@ -55,7 +55,7 @@ const mainPagesContent: Record<string, PageContent> = {
         ]
       },
       {
-        heading: "Sanierung, Renovierung und Komplettsanierung aus einer Hand",
+        heading: "Heizung, Sanitär, Elektro oder Modernisierungen aus einer Hand",
         text: "Wählen Sie, wobei wir helfen sollen. Mehrere Themen auf einmal sind kein Problem, wir koordinieren sie als einen Auftrag.",
         subsections: [
           {

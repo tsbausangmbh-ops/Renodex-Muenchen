@@ -12,7 +12,7 @@ import { CalendarWidget } from "@/components/CalendarWidget";
 import { queryClient } from "@/lib/queryClient";
 import { pruefeAnfragePflicht, ANREDEN, type AnfragePflichtFeld } from "@shared/anfrage";
 import { pflichtfeldHinweis } from "@/lib/pflichtfeldHinweis";
-import { KUNDENART_LEER, pruefeKundenart, type KundenartDaten } from "@shared/kundenart";
+import { KUNDENART_LEER, KUNDENART_TEXT, mitAnsprechpartner, pruefeKundenart, type Kundenart, type KundenartDaten } from "@shared/kundenart";
 
 interface UploadedFile {
   name: string;
@@ -40,6 +40,10 @@ interface FormData extends KundenartDaten {
   objektPostalCode: string;
   objektCity: string;
 }
+
+// Ziel 2955 (13.12.2026, Betreiber): die Anfrage läuft in 5 Schritten. Alle Schritte bleiben im
+// Dokument und werden nur ausgeblendet, so bleiben Eingaben, Dateien und Kalender beim Zurückgehen erhalten.
+const SCHRITTE = ["Vorhaben", "Unterlagen", "Termin", "Kontakt", "Absenden"];
 
 interface ContactFormProps {
   phoneNumber: string;
@@ -96,7 +100,10 @@ export default function ContactForm({ phoneNumber, eingebettet = false, vorgabeB
 
   // 03.10.2026 (Anweisung 107): Pflichtangaben wie am Server (shared/anfrage.ts). Die
   // Meldung steht am Feld, sobald einmal abgeschickt wurde.
-  const [fehlerZeigen, setFehlerZeigen] = useState(false);
+  const [schritt, setSchritt] = useState(1);
+  const [fehlerSchritte, setFehlerSchritte] = useState<number[]>([]);
+  const fehlerZeigen = fehlerSchritte.includes(schritt);
+  const fortschrittRef = useRef<HTMLDivElement>(null);
   const pflichtFehler = pruefeAnfragePflicht(formData);
   // Anweisung 402 / Nr. 1303: Felder je Kundenart (Ansprechpartner mit E-Mail und Telefon Pflicht)
   const kundenartFehler = pruefeKundenart(formData);
@@ -104,6 +111,36 @@ export default function ContactForm({ phoneNumber, eingebettet = false, vorgabeB
     fehlerZeigen && pflichtFehler[feld] ? (
       <p className="text-xs text-destructive mt-1" role="alert" data-testid={`fehler-${feld}`}>{pflichtFehler[feld]}</p>
     ) : null;
+
+  const terminOffen = formData.terminWunsch === "kalender" && formData.inspektionTermin === "";
+
+  const schrittHatFehler = (nr: number) => {
+    if (nr === 1) return !!pflichtFehler.subject;
+    if (nr === 3) return terminOffen || Object.keys(kundenartFehler).length > 0;
+    if (nr === 4) return Object.keys(pflichtFehler).some((feld) => feld !== "subject");
+    return false;
+  };
+
+  const geheZu = (nr: number) => {
+    setSchritt(nr);
+    window.setTimeout(() => {
+      fortschrittRef.current?.focus({ preventScroll: true });
+      fortschrittRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }, 50);
+  };
+
+  const fehlerMerken = (nr: number) => {
+    setFehlerSchritte((alt) => (alt.includes(nr) ? alt : [...alt, nr]));
+    pflichtfeldHinweis(toast, bereichRef.current);
+  };
+
+  const weiter = () => {
+    if (schrittHatFehler(schritt)) {
+      fehlerMerken(schritt);
+      return;
+    }
+    geheZu(schritt + 1);
+  };
 
   const canSubmit = () => {
     if (!datenschutzAkzeptiert) return false;
@@ -174,9 +211,10 @@ export default function ContactForm({ phoneNumber, eingebettet = false, vorgabeB
   };
 
   const handleSubmit = async () => {
-    if (Object.keys(pflichtFehler).length > 0 || Object.keys(kundenartFehler).length > 0) {
-      setFehlerZeigen(true);
-      pflichtfeldHinweis(toast, bereichRef.current);
+    const offen = [1, 3, 4].find(schrittHatFehler);
+    if (offen) {
+      setSchritt(offen);
+      fehlerMerken(offen);
       return;
     }
     if (!datenschutzAkzeptiert) {
@@ -218,6 +256,7 @@ export default function ContactForm({ phoneNumber, eingebettet = false, vorgabeB
         // Auswahl leeren, Termine neu laden, alle übrigen Angaben bleiben stehen.
         setFormData(prev => ({ ...prev, inspektionTermin: "", inspektionTerminFormatted: "" }));
         queryClient.invalidateQueries({ queryKey: ["/api/calendar/next-slots"] });
+        geheZu(3);
         toast({
           title: "Termin vergeben",
           description: result.message || "Dieser Termin wurde gerade vergeben. Bitte wählen Sie ein anderes Zeitfenster.",
@@ -242,6 +281,33 @@ export default function ContactForm({ phoneNumber, eingebettet = false, vorgabeB
     }
   };
 
+  const zusammenfassung: [string, string][] = ([
+    ["Betreff", formData.subject],
+    ["Beschreibung", formData.message],
+    ["Dateien", formData.uploadedFiles.map((f) => f.name).join(", ")],
+    ["Termin", formData.terminWunsch === "kalender" ? formData.inspektionTerminFormatted : formData.terminWunsch === "email" ? "Termin später per E-Mail klären" : ""],
+    ["Sie fragen an als", KUNDENART_TEXT[formData.kundenart as Kundenart] ?? ""],
+    ...(mitAnsprechpartner(formData.kundenart)
+      ? [
+          [formData.kundenart === "Hausverwaltung" ? "Name der Hausverwaltung" : "Firma", formData.company],
+          ["Ansprechpartner", formData.ansprechpartner],
+          ["Abteilung", formData.kundenart === "Firma" ? formData.abteilung : ""],
+          ["E-Mail des Ansprechpartners", formData.ansprechpartnerEmail],
+          ["Telefon des Ansprechpartners", formData.ansprechpartnerTelefon],
+          ["Rechnungsempfänger", formData.rechnungsempfaenger],
+          ["Bestell- oder Kostenstellennummer", formData.kundenart === "Firma" ? formData.kostenstelle : ""],
+          ["Auftrags- oder Vorgangsnummer", formData.kundenart === "Hausverwaltung" ? formData.vorgangsnummer : ""],
+          ["Objektnummer oder Bezeichnung", formData.kundenart === "Hausverwaltung" ? formData.objektnummer : ""],
+          ["Zugang vor Ort", formData.kundenart === "Hausverwaltung" ? formData.zugang : ""],
+        ]
+      : []),
+    ["Name", [formData.anrede === "Keine Angabe" ? "" : formData.anrede, formData.firstName, formData.lastName].filter(Boolean).join(" ")],
+    ["Telefon", formData.phone],
+    ["E-Mail", formData.email],
+    ["Adresse", [formData.address, `${formData.postalCode} ${formData.city}`.trim()].filter(Boolean).join(", ")],
+    ["Bauvorhaben-Adresse", [formData.objektAddress, `${formData.objektPostalCode} ${formData.objektCity}`.trim()].filter(Boolean).join(", ")],
+  ] as [string, string][]).filter(([, wert]) => wert.trim() !== "");
+
   if (isSubmitted) {
     return (
       <Huelle className={eingebettet ? "" : "bg-zinc-900 py-12 md:py-16"} id={eingebettet ? undefined : "kontakt"} data-testid="section-contact">
@@ -260,7 +326,7 @@ export default function ContactForm({ phoneNumber, eingebettet = false, vorgabeB
                 <Mail className="w-5 h-5 inline-block mr-2 text-marine" />
                 Eine Kopie Ihrer Anfrage wurde an unser Team gesendet.
               </div>
-              <Button variant="outline" onClick={() => { setIsSubmitted(false); setFehlerZeigen(false); setDatenschutzAkzeptiert(false); setFormData({ subject: "", message: "", uploadedFiles: [], terminWunsch: "", inspektionTermin: "", inspektionTerminFormatted: "", anrede: "", firstName: "", lastName: "", phone: "", email: "", address: "", postalCode: "", city: "", objektAddress: "", objektPostalCode: "", objektCity: "", ...KUNDENART_LEER }); }} data-testid="button-new-request">
+              <Button variant="outline" onClick={() => { setIsSubmitted(false); setSchritt(1); setFehlerSchritte([]); setDatenschutzAkzeptiert(false); setFormData({ subject: "", message: "", uploadedFiles: [], terminWunsch: "", inspektionTermin: "", inspektionTerminFormatted: "", anrede: "", firstName: "", lastName: "", phone: "", email: "", address: "", postalCode: "", city: "", objektAddress: "", objektPostalCode: "", objektCity: "", ...KUNDENART_LEER }); }} data-testid="button-new-request">
                 Neue Anfrage starten
               </Button>
             </CardContent>
@@ -300,6 +366,19 @@ export default function ContactForm({ phoneNumber, eingebettet = false, vorgabeB
         <Card>
           <CardContent className="p-6 md:p-8 space-y-6" role="form" aria-label="Anfrageformular" data-testid="form-kontakt">
 
+            <div ref={fortschrittRef} tabIndex={-1} className="scroll-mt-24 focus:outline-none" data-testid="fortschritt">
+              <p className="text-sm font-semibold mb-2" aria-live="polite">Schritt {schritt} von {SCHRITTE.length}: {SCHRITTE[schritt - 1]}</p>
+              <ol className="grid grid-cols-5 gap-2">
+                {SCHRITTE.map((name, i) => (
+                  <li key={name} aria-current={i + 1 === schritt ? "step" : undefined}>
+                    <span className={`block h-2 rounded-full ${i < schritt ? "bg-primary" : "bg-border"}`} />
+                    <span className={`hidden sm:block mt-1 text-xs ${i + 1 === schritt ? "font-semibold" : "text-muted-foreground"}`}>{name}</span>
+                  </li>
+                ))}
+              </ol>
+            </div>
+
+            <div className="space-y-6" hidden={schritt !== 1} data-testid="schritt-1">
             <div>
               <label htmlFor="kontakt-feld-1" className="block text-sm font-medium mb-2">Betreff *</label>
               <Input id="kontakt-feld-1"
@@ -325,7 +404,9 @@ export default function ContactForm({ phoneNumber, eingebettet = false, vorgabeB
                 data-testid="input-message"
               />
             </div>
+            </div>
 
+            <div className="space-y-6" hidden={schritt !== 2} data-testid="schritt-2">
             <div>
               <label className="block text-sm font-medium mb-2">Foto, Video, PDF oder Sprachnachricht (optional)</label>
               <p className="text-xs text-muted-foreground mb-2">Egal ob per Handy, Tablet oder Desktop – laden Sie hoch, was Sie haben.</p>
@@ -399,7 +480,9 @@ export default function ContactForm({ phoneNumber, eingebettet = false, vorgabeB
                 </div>
               )}
             </div>
+            </div>
 
+            <div className="space-y-6" hidden={schritt !== 3} data-testid="schritt-3">
             <div>
               <label className="block text-sm font-medium mb-2 flex items-center gap-2">
                 <Calendar className="w-4 h-4 text-marine" />
@@ -437,7 +520,7 @@ export default function ContactForm({ phoneNumber, eingebettet = false, vorgabeB
               )}
             </div>
 
-            <div className="space-y-4 pt-2 border-t">
+            <div className="pt-2 border-t">
               <KundenartFelder
                 werte={formData}
                 setzen={(feld, wert) => handleInputChange(feld, wert)}
@@ -445,6 +528,11 @@ export default function ContactForm({ phoneNumber, eingebettet = false, vorgabeB
                 fehlerZeigen={fehlerZeigen}
                 praefix="contactform"
               />
+            </div>
+            </div>
+
+            <div className="space-y-6" hidden={schritt !== 4} data-testid="schritt-4">
+            <div className="space-y-4">
               <div>
                 <label htmlFor="contactform-anrede" className="block text-sm font-medium mb-2">Anrede *</label>
                 <select
@@ -605,6 +693,28 @@ export default function ContactForm({ phoneNumber, eingebettet = false, vorgabeB
                 </div>
               </div>
             </div>
+            </div>
+
+            <div className="space-y-6" hidden={schritt !== 5} data-testid="schritt-5">
+            <div data-testid="zusammenfassung">
+              <h3 className="text-base font-semibold mb-3">Zusammenfassung</h3>
+              <dl className="space-y-2 text-sm">
+                {zusammenfassung.map(([name, wert]) => (
+                  <div key={name} className="grid sm:grid-cols-3 gap-x-3 border-b border-border pb-2">
+                    <dt className="text-muted-foreground">{name}</dt>
+                    <dd className="sm:col-span-2 font-medium whitespace-pre-line break-words">{wert}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+
+            <DatenschutzKiHaken
+              id="datenschutz-ki-checkbox"
+              checked={datenschutzAkzeptiert}
+              onChange={setDatenschutzAkzeptiert}
+              testId="checkbox-datenschutz-ki"
+            />
+            </div>
 
             {/* Honeypot: fuer Menschen unsichtbar (0x0px, ausserhalb des Tab-Flusses,
                 clip:rect statt reinem display:none/position:absolute, damit Spam-Bots,
@@ -629,20 +739,26 @@ export default function ContactForm({ phoneNumber, eingebettet = false, vorgabeB
               }}
             />
 
-            <DatenschutzKiHaken
-              id="datenschutz-ki-checkbox"
-              checked={datenschutzAkzeptiert}
-              onChange={setDatenschutzAkzeptiert}
-              testId="checkbox-datenschutz-ki"
-            />
-
-            <Button aria-label="Aktion" onClick={handleSubmit} disabled={isSubmitting || !canSubmit()} className="w-full" size="lg" data-testid="button-submit">
-              {isSubmitting ? (
-                <><Loader2 className="w-4 h-4 mr-2 animate-spin" />Wird gesendet...</>
-              ) : (
-                <><Check className="w-4 h-4 mr-2" />Anfrage absenden</>
+            <div className="flex gap-3">
+              {schritt > 1 && (
+                <Button type="button" variant="outline" size="lg" onClick={() => geheZu(schritt - 1)} data-testid="button-zurueck">
+                  Zurück
+                </Button>
               )}
-            </Button>
+              {schritt < SCHRITTE.length ? (
+                <Button key="weiter" type="button" size="lg" className="flex-1" onClick={weiter} disabled={schritt === 3 && terminOffen} data-testid="button-weiter">
+                  Weiter
+                </Button>
+              ) : (
+                <Button key="absenden" aria-label="Aktion" onClick={handleSubmit} disabled={isSubmitting || !canSubmit()} className="flex-1" size="lg" data-testid="button-submit">
+                  {isSubmitting ? (
+                    <><Loader2 className="w-4 h-4 mr-2 animate-spin" />Wird gesendet...</>
+                  ) : (
+                    <><Check className="w-4 h-4 mr-2" />Anfrage absenden</>
+                  )}
+                </Button>
+              )}
+            </div>
           </CardContent>
         </Card>
       </div>

@@ -127,7 +127,7 @@ export default function ServiceDetails({ onContact }: ServiceDetailsProps) {
     <section className="py-12 md:py-16" data-testid="section-service-details">
       <div className="max-w-7xl mx-auto px-4">
         <div className="text-center mb-16">
-          <h2 className="text-3xl md:text-4xl font-bold mb-4">Sanierung, Renovierung und Komplettsanierung aus einer Hand</h2>
+          <h2 className="text-3xl md:text-4xl font-bold mb-4">Heizung, Sanitär, Elektro oder Modernisierungen aus einer Hand</h2>
           <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
             Sanitär, Heizung, Elektro und Ausbau – koordiniert von einem Partnernetzwerk statt von vier verschiedenen Handwerkern.
           </p>

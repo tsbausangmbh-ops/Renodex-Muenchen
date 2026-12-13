@@ -186,16 +186,16 @@ export default function Header({ phoneNumber }: HeaderProps) {
 
       <div className="btn-glanz bg-primary text-white border-b border-primary-border" data-testid="banner-digitale-erstberatung">
         <div className="max-w-7xl mx-auto px-4 py-2 flex flex-col sm:flex-row items-center justify-center gap-1.5 sm:gap-3 text-center">
-          <span className="flex items-center gap-1.5 text-white font-bold text-base">
+          <span className="flex shrink-0 items-center gap-1.5 text-white font-bold text-sm">
             <Zap className="w-3.5 h-3.5" aria-hidden="true" />
             Digitale Erstberatung
           </span>
           <span className="hidden sm:inline text-white">·</span>
-          <span className="text-white text-sm sm:text-base">
+          <span className="text-white text-xs sm:text-[13px]">
             Bild, Video oder Sprachnachricht – ganz einfach per Handy, Tablet oder Desktop. Danach folgen Besichtigung und verbindliches Angebot.
           </span>
           <Link href="/kontakt#kontakt">
-            <span className="inline-flex shrink-0 items-center min-h-11 rounded-md bg-[#fff] text-primary font-bold text-base px-5 mb-1 sm:mb-0 hover:underline underline-offset-2 cursor-pointer" data-testid="link-digital-erstberatung-banner">
+            <span className="inline-flex shrink-0 whitespace-nowrap items-center min-h-11 rounded-md bg-[#fff] text-primary font-bold text-sm px-4 mb-1 sm:mb-0 hover:underline underline-offset-2 cursor-pointer" data-testid="link-digital-erstberatung-banner">
               Digital anfragen →
             </span>
           </Link>

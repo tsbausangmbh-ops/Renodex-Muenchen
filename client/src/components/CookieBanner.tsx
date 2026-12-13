@@ -138,7 +138,7 @@ export default function CookieBanner() {
     <div className="fixed bottom-0 left-0 right-0 z-[9999] pointer-events-none" data-testid="cookie-consent-overlay">
       <Card className="w-full rounded-none border-x-0 border-b-0 shadow-2xl animate-in slide-in-from-bottom-4 duration-300 pointer-events-auto">
         <CardContent className="p-3 md:p-4">
-          <div className="flex items-center gap-3 max-w-6xl mx-auto">
+          <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3 max-w-6xl mx-auto">
             <Cookie className="w-5 h-5 text-marine flex-shrink-0 hidden sm:block" />
             <p className="text-xs md:text-sm text-muted-foreground flex-1">
               {/* Ziel 1464 (25.10.2026, Stand 10.10.2026): Anbieter, Zweck und USA auf der ersten Ebene;
@@ -148,7 +148,7 @@ export default function CookieBanner() {
               Data Privacy Framework). Widerruf jederzeit unter{" "}
               <Link href="/cookie" className="text-primary hover:text-destructive transition-colors underline">Cookie-Einstellungen</Link>.
             </p>
-            <div className="flex items-center gap-2 flex-shrink-0">
+            <div className="flex w-full sm:w-auto items-center gap-2 flex-shrink-0">
               <Button aria-label="Cookie-Einstellungen"
                 variant="outline"
                 size="sm"
@@ -160,6 +160,7 @@ export default function CookieBanner() {
               </Button>
               <Button
                 size="sm"
+                className="flex-1 sm:flex-none"
                 onClick={handleAcceptNecessary}
                 data-testid="button-cookie-necessary"
                 aria-label="Optionale Cookies ablehnen">
@@ -167,6 +168,7 @@ export default function CookieBanner() {
               </Button>
               <Button
                 size="sm"
+                className="flex-1 sm:flex-none"
                 onClick={handleAcceptAll}
                 data-testid="button-cookie-accept-all"
                 aria-label="Alle Cookies akzeptieren">
