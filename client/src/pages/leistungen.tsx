@@ -87,6 +87,10 @@ export default function Leistungen() {
               Egal ob Sie ein einzelnes Gewerk beauftragen oder Ihr Haus sanieren wollen – Renodex übernimmt die
               Koordination, damit Sie sich nicht selbst um jeden einzelnen Handwerker kümmern müssen.
             </p>
+            <p className="text-muted-foreground mb-8">
+              Für die Reinigung nach der Renovierung finden Sie weitere Informationen auf{" "}
+              <a href="https://089cleaner.de" className="underline" data-testid="link-089cleaner">089cleaner.de</a>.
+            </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <a href="mailto:info@renodex.de" data-testid="link-bottom-email">
                 <Button size="lg" className="btn-glanz w-full sm:w-auto gap-2">
