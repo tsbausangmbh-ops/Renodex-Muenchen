@@ -153,8 +153,8 @@ const mainPagesContent: Record<string, PageContent> = {
     ]
   },
   "/leistungen": {
-    h1: "Leistungen – Komplettsanierung von Haus und Wohnung aus einer Hand",
-    intro: "Renodex koordiniert die Sanierung und Renovierung von Haus und Wohnung in München und Umgebung (5 km Radius) aus einer Hand: Elektro, Sanitär, Heizung, Wärmepumpe, Photovoltaik, Bodenverlegung, Malerarbeiten, Türen, Mauerwerksabdichtung sowie Asbestsanierung. Ein Ansprechpartner koordiniert alle Gewerke, statt dass Sie selbst mehrere Handwerksbetriebe abstimmen müssen.",
+    h1: "Haus sanieren in München: Sanitär, Heizung, Elektro und Modernisierung",
+    intro: "Renodex löst Ihr Problem bei Sanitär, Heizung, Elektro und Modernisierung in München und Umgebung (5 km Radius), dazu Badsanierung, Wärmepumpe und Photovoltaik. Auch Bodenverlegung, Malerarbeiten, Türen, Mauerwerksabdichtung und Asbestsanierung koordinieren wir. Aufträge jeder Größe, ein Ansprechpartner.",
     sections: [
       {
         heading: "Warum ein Partnernetzwerk statt viele Einzelbetriebe?",
@@ -172,7 +172,7 @@ const mainPagesContent: Record<string, PageContent> = {
       },
       {
         heading: "Unsere Leistungen im Überblick",
-        text: "Komplettsanierung, Haussanierung, Wohnungssanierung, Renovierung, Badsanierung, Bodenverlegung, Malerarbeiten und Fassade, Elektroinstallation, Sanitärinstallation, Heizungsinstallation, Wärmepumpe, Photovoltaik, Türen, Mauerwerksabdichtung sowie Asbestsanierung. Details zu jedem Gewerk finden Sie auf der jeweiligen Leistungsseite."
+        text: "Sanitärinstallation, Heizungsinstallation, Elektroinstallation, Modernisierung und Renovierung, Badsanierung, Wärmepumpe, Photovoltaik, Bodenverlegung, Malerarbeiten und Fassade, Türen, Mauerwerksabdichtung, Asbestsanierung sowie Wohnungs-, Haus- und Komplettsanierung. Details zu jedem Gewerk finden Sie auf der jeweiligen Leistungsseite."
       },
       {
         heading: "So läuft eine Zusammenarbeit mit Renodex ab",
@@ -182,7 +182,7 @@ const mainPagesContent: Record<string, PageContent> = {
     faq: [
       {
         question: "Welche Leistungen bietet Renodex an?",
-        answer: "Renodex bietet Komplettsanierung, Renovierung, Badsanierung, Bodenverlegung, Malerarbeiten, Elektro-, Sanitär- und Heizungsinstallation, Wärmepumpe, Photovoltaik, Türen, Mauerwerksabdichtung sowie Asbestsanierung – koordiniert aus einer Hand."
+        answer: "Renodex bietet Sanitär-, Heizungs- und Elektroinstallation, Modernisierung und Renovierung, Badsanierung, Wärmepumpe, Photovoltaik, Bodenverlegung, Malerarbeiten, Türen, Mauerwerksabdichtung, Asbestsanierung sowie Komplettsanierung – mit einem Ansprechpartner."
       },
       {
         question: "Kann ich auch nur ein einzelnes Gewerk beauftragen?",

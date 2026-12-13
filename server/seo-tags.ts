@@ -614,7 +614,7 @@ const mainPages: Record<string, PageSEO> = {
     title: "Haus sanieren München: Sanitär, Heizung, Elektro | Renodex",
     description: "Sanitär, Heizung, Elektro, Modernisierung, Badsanierung, Wärmepumpe und Photovoltaik: alle Leistungen von Renodex in München und 5 km Umkreis.",
     canonical: `${BASE_URL}/leistungen`,
-    keywords: "Komplettsanierung München, Haussanierung, Wohnungssanierung, Badsanierung, Elektroinstallation, Sanitärinstallation, Heizungsinstallation, Wärmepumpe, Photovoltaik, Partnernetzwerk",
+    keywords: "Sanitär München, Heizung München, Elektro München, Modernisierung München, Badsanierung, Wärmepumpe, Photovoltaik, Komplettsanierung, Partnernetzwerk",
     geoRegion: "DE-BY",
     geoPlacename: "München"
   },
@@ -756,7 +756,7 @@ for (const thema of LEISTUNGEN_THEMEN) {
     title: thema.metaTitle,
     description: thema.metaDescription,
     canonical: `${BASE_URL}/leistungen/${thema.slug}`,
-    keywords: `${thema.title} München, ${thema.heroFrage}, Komplettsanierung München, aus einer Hand`,
+    keywords: `${thema.title} München, ${thema.heroFrage}, Sanitär Heizung Elektro München, Modernisierung München`,
     geoRegion: "DE-BY",
     geoPlacename: "München",
     ogImage: `${BASE_URL}${thema.heroImage.replace(/\.webp$/, ".jpg")}`,

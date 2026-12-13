@@ -382,7 +382,7 @@ export default function LeistungThemaPage() {
             <div className="max-w-3xl">
               <h2 className="text-2xl md:text-3xl font-bold mb-3">{thema.heroFrage}</h2>
               <p className="text-lg text-white/85 leading-relaxed mb-6">
-                Schicken Sie uns Fotos und eine kurze Beschreibung. Sie bekommen eine Rückmeldung per E-Mail.
+                Ob Sanitär, Heizung, Elektro oder Modernisierung: Renodex löst Ihr Problem, bei Aufträgen jeder Größe. Schicken Sie uns Fotos und eine kurze Beschreibung. Sie bekommen eine Rückmeldung per E-Mail.
               </p>
               <Button asChild size="lg" className="btn-glanz gap-2 min-h-11 w-full sm:w-auto">
                 <a href={`#${FUNNEL_ANKER}`} onClick={zumFunnel} data-testid={`link-funnel-bottom-${thema.slug}`}>

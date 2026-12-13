@@ -38,12 +38,12 @@ export default function Leistungen() {
           <div className="max-w-5xl mx-auto px-4">
             <Breadcrumb items={[{ label: "Leistungen" }]} className="mb-4 text-white/60" dark />
             <h1 id="hero-h1-leistungen" className="text-3xl md:text-4xl font-bold text-white mb-4 leading-tight">
-              Haus sanieren in München: Komplettsanierung aus einer Hand
+              Haus sanieren in München: Sanitär, Heizung, Elektro und Modernisierung
             </h1>
             <p className="text-lg text-white/85 leading-relaxed max-w-2xl mb-8">
-              Haus sanieren in München heißt oft, viele Gewerke zu verbinden: Sanierung, Renovierung, Elektro, Sanitär, Heizung, Wärmepumpe, Photovoltaik, Böden, Malerarbeiten
-              und Fassade – Renodex koordiniert alle Gewerke einer Sanierung in München und Umgebung (u.a. Puchheim, Untermenzing) im
-              Umkreis von 5 km, damit Sie nur einen Ansprechpartner brauchen.
+              Die Heizung fällt aus, eine Leitung muss erneuert werden oder das Bad ist in die Jahre gekommen: Renodex löst das Problem.
+              Sanitär, Heizung, Elektro und Modernisierung, dazu Badsanierung, Wärmepumpe und Photovoltaik, in München und Umgebung
+              (u.a. Puchheim, Untermenzing) im Umkreis von 5 km. Vom einzelnen Auftrag bis zum ganzen Haus.
             </p>
             <a href="mailto:info@renodex.de" data-testid="link-hero-email">
               <Button size="lg" className="btn-glanz gap-2">
@@ -56,7 +56,7 @@ export default function Leistungen() {
 
         <section className="py-12 md:py-16">
           <div className="max-w-6xl mx-auto px-4">
-            <h2 className="text-2xl md:text-3xl font-bold mb-8 text-center">Unsere Leistungen im Überblick: Haus sanieren aus einer Hand</h2>
+            <h2 className="text-2xl md:text-3xl font-bold mb-8 text-center">Unsere Leistungen im Überblick: Sanitär, Heizung, Elektro und Modernisierung</h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
               {LEISTUNGEN_THEMEN.map((thema) => (
                 <Link key={thema.slug} href={`/leistungen/${thema.slug}`}>
@@ -84,8 +84,8 @@ export default function Leistungen() {
           <div className="max-w-3xl mx-auto px-4 text-center">
             <h2 className="text-2xl md:text-3xl font-bold mb-4">Alle Gewerke, ein Ansprechpartner</h2>
             <p className="text-muted-foreground text-lg leading-relaxed mb-8">
-              Egal ob Sie ein einzelnes Gewerk beauftragen oder Ihr Haus sanieren wollen – Renodex übernimmt die
-              Koordination, damit Sie sich nicht selbst um jeden einzelnen Handwerker kümmern müssen.
+              Ob Sanitär, Heizung, Elektro oder Modernisierung: Sie nennen uns das Problem, Renodex übernimmt die Koordination,
+              vom einzelnen Auftrag bis zum ganzen Haus.
             </p>
             <p className="text-muted-foreground mb-8">
               Für die Reinigung nach der Renovierung finden Sie weitere Informationen auf{" "}

@@ -67,7 +67,7 @@ export const mainPagesKeywords: Record<string, MainPageKeywords> = {
     ],
     metaTitle: "Haus sanieren München: Sanitär, Heizung, Elektro | Renodex",
     metaDescription: "Sanitär, Heizung, Elektro, Modernisierung, Badsanierung, Wärmepumpe und Photovoltaik: alle Leistungen von Renodex in München und 5 km Umkreis.",
-    keywords: "Sanierung München, Komplettsanierung München, Sanitär München, Heizung München, Elektro München, Wärmepumpe München, Photovoltaik München"
+    keywords: "Sanitär München, Heizung München, Elektro München, Modernisierung München, Wärmepumpe München, Photovoltaik München, Komplettsanierung München"
   },
   notdienst: {
     slug: "/sofort-hilfe",
