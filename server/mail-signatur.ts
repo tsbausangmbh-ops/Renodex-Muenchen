@@ -1,4 +1,4 @@
-// ⛔ ERZEUGT von /root/projekte/webseiten/mail_signatur_erzeugen.py aus email/mail_entwurf.py
+// ⛔ ERZEUGT von /root/projekte/technik-websites/websites/webseiten/mail_signatur_erzeugen.py aus email/mail_entwurf.py
 // (FIRMEN_SIGNATUR["renodex"]). Nicht von Hand ändern: Anschrift, Telefon und Pflichtangaben stehen nur
 // dort. Stand der Quelle: 181a14c6921d
 import fs from "fs";
