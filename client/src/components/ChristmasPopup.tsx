@@ -99,7 +99,7 @@ export default function ChristmasPopup() {
         onClick={(e) => e.stopPropagation()}
       >
         <img 
-          src={weihnachtsHintergrund} 
+          src={weihnachtsHintergrund} srcSet={`/images/optimized/weihnachten-hintergrund-gold-silber-760.webp 760w, ${weihnachtsHintergrund} 1200w`} sizes="(min-width: 768px) 672px, 100vw" 
           alt="" 
           className="w-full h-auto"
          decoding="async"  loading="lazy"  width={400} height={300} />
@@ -124,7 +124,7 @@ Renodex
           <X className="w-7 h-7" />
         </button>
         
-        <div className="absolute bottom-0 left-0 right-0 p-6 md:p-10 text-center text-gray-800">
+        <div className="absolute bottom-0 left-0 right-0 p-6 md:p-10 text-center text-gray-900 bg-white/80">
           <h3 className="text-xl md:text-3xl font-bold mb-4">
             Frohe Weihnachten und ein gesundes und glückliches Jahr {nextYear}
           </h3>
