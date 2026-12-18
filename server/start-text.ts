@@ -50,12 +50,12 @@ export function mitStartText(shell: string, gerendert: string): string {
   return shell.slice(0, ziel[0]) + inhalt + shell.slice(ziel[1]);
 }
 
-// Pfade der Website aus ihrer Sitemap (auch Sitemap-Index), ohne Schrägstrich am Ende
+// Pfade der Website aus ihrer Sitemap (auch Sitemap-Index), genau so geschrieben wie dort (mit oder ohne "/")
 export async function sitemapPfade(seite: string): Promise<string[]> {
   const basis = seite.replace(/\/+$/, "");
   const offen = [basis + "/sitemap.xml"];
   const gesehen = new Set<string>();
-  const pfade = new Set<string>(["/"]);
+  const pfade = new Map<string, string>([["/", "/"]]);
   while (offen.length && gesehen.size < 50) {
     const u = offen.pop()!;
     if (gesehen.has(u)) continue;
@@ -64,10 +64,10 @@ export async function sitemapPfade(seite: string): Promise<string[]> {
     for (const m of Array.from(xml.matchAll(/<loc>\s*([^<]*?)\s*<\/loc>/g))) {
       const z = new URL(m[1].replace(/&amp;/g, "&"));
       if (z.pathname.endsWith(".xml")) offen.push(basis + z.pathname);
-      else pfade.add(schluessel(z.pathname));
+      else pfade.set(schluessel(z.pathname), z.pathname);
     }
   }
-  return Array.from(pfade);
+  return Array.from(pfade.values());
 }
 
 export function schluessel(pfad: string): string {
@@ -94,7 +94,7 @@ export function startText(app: Express, seite: string): void {
     try {
       for (const pfad of await sitemapPfade(seite)) {
         try {
-          inhalte.set(pfad, await gerenderterInhalt(seite, pfad));
+          inhalte.set(schluessel(pfad), await gerenderterInhalt(seite, pfad));
         } catch (e) {
           fehler++;
           console.error("[StartText]", seite, pfad, e);
