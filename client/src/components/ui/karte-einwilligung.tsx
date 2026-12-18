@@ -36,14 +36,14 @@ export function KarteEinwilligung({ src, title, adresse, testId = "google-map-if
     <div className="flex h-full w-full flex-col items-center justify-center gap-3 bg-zinc-100 p-4 text-center text-zinc-800">
       <MapPin className="h-6 w-6" aria-hidden="true" />
       <p className="text-sm font-medium">{adresse}</p>
-      <p className="max-w-sm text-xs text-zinc-700">
+      <p className="max-w-sm text-sm text-zinc-700">
         Beim Laden der Karte werden Daten an Google übertragen (Datenschutzerklärung).
       </p>
       <div className="flex flex-wrap justify-center gap-2">
         <button
           type="button"
           onClick={() => setGeladen(true)}
-          className="rounded-md bg-zinc-800 px-3 py-1.5 text-xs font-medium text-white hover:bg-zinc-700"
+          className="rounded-md bg-primary min-h-11 px-3 py-1.5 text-sm font-medium text-white hover:opacity-90"
           data-testid="button-karte-laden"
         >
           Karte laden
@@ -52,7 +52,7 @@ export function KarteEinwilligung({ src, title, adresse, testId = "google-map-if
           href={routeUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="rounded-md border border-zinc-800 px-3 py-1.5 text-xs font-medium text-zinc-800 hover:bg-zinc-200"
+          className="rounded-md border border-zinc-800 min-h-11 px-3 py-1.5 text-sm font-medium text-zinc-800 hover:bg-zinc-200"
           data-testid="link-karte-google"
         >
           In Google Maps öffnen
