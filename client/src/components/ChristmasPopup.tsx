@@ -124,17 +124,17 @@ Renodex
           <X className="w-7 h-7" />
         </button>
         
-        <div className="absolute bottom-0 left-0 right-0 p-6 md:p-10 text-center text-gray-900 bg-white/80">
+        <div className="absolute bottom-0 left-0 right-0 p-6 md:p-10 text-center text-gray-900 bg-white">
           <h3 className="text-xl md:text-3xl font-bold mb-4">
             Frohe Weihnachten und ein gesundes und glückliches Jahr {nextYear}
           </h3>
-          <p className="text-base md:text-lg font-medium mb-3">
+          <p className="text-base md:text-lg font-medium mb-3 text-gray-900">
             Liebe Kunden und Kundinnen,
           </p>
-          <p className="text-sm md:text-base mb-2">
+          <p className="text-sm md:text-base mb-2 text-gray-900">
             Wir sagen Danke für die gute Zusammenarbeit und das Vertrauen, das Sie uns {currentYear} entgegengebracht haben.
           </p>
-          <p className="text-sm md:text-base">
+          <p className="text-sm md:text-base text-gray-900">
             Wir freuen uns, auch im nächsten Jahr für Sie im Einsatz zu sein.
           </p>
           <p className="text-sm mt-4 text-gray-600">
