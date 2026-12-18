@@ -1,4 +1,5 @@
 import { useSEO } from "@/hooks/useSEO";
+import { districtSeo } from "@/content/districtSeo";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import FloatingCallButton from "@/components/FloatingCallButton";
@@ -207,7 +208,7 @@ function DistrictTrust({ district }: DistrictTrustProps) {
       <div className="max-w-7xl mx-auto px-4">
         <div className="text-center mb-12">
           <h2 className="text-2xl md:text-3xl font-bold mb-4" data-testid="heading-district-trust">
-            Komplettsanierung {district.name} – Warum Kunden uns vertrauen
+            Warum Komplettsanierung in {district.name} mit einem Ansprechpartner?
           </h2>
           <p className="text-white/80 max-w-2xl mx-auto">
             Als <strong>Partnernetzwerk in {district.name}</strong> kennen wir die lokale Bausubstanz.
@@ -239,7 +240,7 @@ function DistrictCTA({ district, onContactClick }: DistrictCTAProps) {
     <section className="bg-secondary text-secondary-foreground py-12 md:py-16">
       <div className="max-w-7xl mx-auto px-4 text-center">
         <h2 className="text-2xl md:text-3xl font-bold mb-4" data-testid="heading-district-cta">
-          Komplettsanierung {district.name} jetzt anfragen
+          Wie frage ich die Komplettsanierung in {district.name} an?
         </h2>
         <p className="text-lg mb-8 opacity-90">
           Renodex in <strong>{district.name}</strong> – Sie bekommen eine Rückmeldung per E-Mail.
@@ -277,13 +278,30 @@ interface DistrictContentSectionProps {
   onContactClick: () => void;
 }
 
+function DistrictFragen({ district }: { district: DistrictConfig }) {
+  const seo = districtSeo(district.slug, district.name, district.fullName, district.commonIssues);
+  return (
+    <section className="bg-muted py-12 md:py-16">
+      <div className="max-w-7xl mx-auto px-4 space-y-6">
+        <h2 className="text-2xl md:text-3xl font-bold">{seo.h2}</h2>
+        {seo.fragen.map((f) => (
+          <div key={f.frage}>
+            <h3 className="text-xl font-semibold text-foreground mb-2">{f.frage}</h3>
+            <p className="text-muted-foreground leading-relaxed">{f.antwort}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
+
 function DistrictContentSection({ district, onContactClick }: DistrictContentSectionProps) {
   return (
     <section className="bg-background py-12 md:py-16">
       <div className="max-w-7xl mx-auto px-4">
         <div className="prose prose-sm max-w-none">
           <h2 className="text-2xl md:text-3xl font-bold mb-6" data-testid="heading-district-content">
-            {district.mainKeyword} – Ihr Partnernetzwerk für alle Gewerke
+            Welche Gewerke gehören zur {district.mainKeyword}?
           </h2>
           
           <div className="space-y-8 text-muted-foreground leading-relaxed">
@@ -442,6 +460,8 @@ export default function DistrictLandingPage() {
         <AnimatedSection>
           <DistrictContentSection district={district} onContactClick={scrollToContact} />
         </AnimatedSection>
+        
+        <DistrictFragen district={district} />
         
         <DistrictCTA district={district} onContactClick={scrollToContact} />
         

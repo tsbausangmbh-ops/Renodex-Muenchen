@@ -1,3 +1,4 @@
+import { districtSeo } from "./districtSeo";
 export interface DistrictContent {
   intro: string;
   localExpertise: string;
@@ -76,39 +77,18 @@ function generateSecondaryKeywords(name: string): string[] {
 }
 
 // Title und Description aller Orts- und Bezirksseiten aus EINER Quelle (auch server/seo-tags.ts liest hier).
-// Ortsseiten mit eigener Meta (GSC-Begriffe), alle anderen nutzen die Vorlage.
-const districtMetaOverrides: Record<string, { title: string; description: string }> = {
-  gruenwald: {
-    title: "Renovierung & Modernisierung Grünwald | Renodex",
-    description: "Renovierung und Modernisierung in Grünwald: Sanitär, Heizung, Elektro, Bad und Trockenbau aus einer Hand. Anfrage mit Fotos per E-Mail."
-  },
-  haar: {
-    title: "Sanierung Haar bei München – Renovierung & Bad | Renodex",
-    description: "Sanierung und Renovierung in Haar bei München: Badsanierung, Elektroinstallation und energetische Sanierung aus einer Hand. Anfrage mit Fotos per E-Mail."
-  }
-};
-
 export function districtMetaTitle(base: DistrictConfigBase): string {
-  const o = districtMetaOverrides[base.slug];
-  if (o) return o.title;
-  return `Sanitär, Heizung, Elektro & Modernisierung ${base.name}`;
+  return districtSeo(base.slug, base.name, base.fullName, base.commonIssues).title;
 }
 
 export function districtMetaDescription(base: DistrictConfigBase): string {
-  const o = districtMetaOverrides[base.slug];
-  if (o) return o.description;
-  const [a, b, c] = base.commonIssues;
-  const kern = `Sanitär, Heizung, Elektro und Modernisierung in ${base.fullName}`;
-  const lang = `${kern}: ${a}, ${b} und ${c}. Anfrage mit Fotos.`;
-  if (lang.length <= 160) return lang;
-  const mittel = `${kern}: ${a} und ${b}. Anfrage mit Fotos.`;
-  if (mittel.length <= 160) return mittel;
-  return `${kern}: ${a}. Anfrage mit Fotos per E-Mail.`;
+  return districtSeo(base.slug, base.name, base.fullName, base.commonIssues).description;
 }
 
 function enrichDistrict(base: DistrictConfigBase): DistrictConfig {
   return {
     ...base,
+    heroHeadline: districtSeo(base.slug, base.name, base.fullName, base.commonIssues).h1,
     metaTitle: districtMetaTitle(base),
     metaDescription: districtMetaDescription(base),
     mainKeyword: generateMainKeyword(base.name, base.isCity),
