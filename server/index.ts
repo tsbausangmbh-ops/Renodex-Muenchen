@@ -51,7 +51,7 @@ app.use((req, res, next) => {
 });
 
 // Prerender-Middleware: Vollstaendig gerendertes HTML fuer Suchmaschinen-Crawler
-const PRERENDER_BOTS = ["googlebot","bingbot","yandex","baiduspider","duckduckbot","facebot","twitterbot","linkedinbot","slackbot","applebot","gptbot","claudebot","anthropic","oai-searchbot","chatgpt-user","perplexitybot","semrushbot","ahrefsbot","lighthouse","screaming frog"];
+const PRERENDER_BOTS = ["googlebot","bingbot","yandex","baiduspider","duckduckbot","facebot","twitterbot","linkedinbot","slackbot","applebot","gptbot","claudebot","anthropic","oai-searchbot","chatgpt-user","perplexitybot", "google-inspectiontool", "storebot-google", "google-extended", "googleother", "google-cloudvertexbot", "claude-searchbot", "claude-user", "meta-externalagent", "meta-externalfetcher", "amazonbot", "bytespider", "ccbot", "duckassistbot", "mistralai-user", "cohere-ai", "youbot", "xai-grok", "grokbot", "deepseekbot", "diffbot", "petalbot","semrushbot","ahrefsbot","lighthouse","screaming frog"];
 app.use(async (req, res, next) => {
   const ua = (req.headers["user-agent"] || "").toLowerCase();
   const isBot = PRERENDER_BOTS.some(b => ua.includes(b)) || isCrawler(req);

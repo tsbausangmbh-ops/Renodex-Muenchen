@@ -14,7 +14,7 @@ const crawlerUserAgents = [
   'duckduckbot', 'baiduspider', 'yandexbot', 'sogou',
   'seznambot', 'petalbot', 'coccocbot', 'gptbot',
   'chatgpt-user', 'oai-searchbot', 'claudebot', 'claude-web',
-  'anthropic-ai', 'perplexitybot', 'perplexity-user', 'cohere-ai',
+  'anthropic-ai', 'perplexitybot', 'google-cloudvertexbot', 'claude-searchbot', 'claude-user', 'meta-externalfetcher', 'duckassistbot', 'mistralai-user', 'xai-grok', 'grokbot', 'deepseekbot', 'perplexity-user', 'cohere-ai',
   'ccbot', 'bytespider', 'meta-externalagent', 'amazonbot',
   'applebot-extended', 'youbot', 'diffbot', 'ai2bot',
   'facebookexternalhit', 'twitterbot', 'linkedinbot', 'whatsapp',
