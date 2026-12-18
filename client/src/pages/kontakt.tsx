@@ -130,7 +130,7 @@ export default function Kontakt() {
                     </div>
                     <h2 className="font-semibold text-xs" data-testid={`heading-contact-info-${index}`}>{info.title}</h2>
                     {info.action ? (
-                      <a href={info.action} className="text-primary font-medium text-sm block" data-testid={`link-contact-${info.title.toLowerCase().replace(/\s/g, "-")}`}>
+                      <a href={info.action} className="text-primary font-medium text-sm flex items-center justify-center min-h-11" data-testid={`link-contact-${info.title.toLowerCase().replace(/\s/g, "-")}`}>
                         {info.primary}
                       </a>
                     ) : (

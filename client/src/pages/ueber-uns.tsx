@@ -152,7 +152,7 @@ export default function UeberUns() {
                     </li>
                     <li className="flex items-start gap-2">
                       <Mail className="w-4 h-4 text-marine mt-0.5 shrink-0" />
-                      <a aria-label="E-Mail an Renodex" href="mailto:info@renodex.de" className="hover:text-primary transition-colors">
+                      <a aria-label="E-Mail an Renodex" href="mailto:info@renodex.de" className="inline-flex items-center min-h-11 hover:text-primary transition-colors">
                         info@renodex.de
                       </a>
                     </li>

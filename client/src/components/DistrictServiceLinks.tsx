@@ -114,7 +114,7 @@ export default function DistrictServiceLinks({ districtName, districtSlug }: Dis
 
         <div className="text-center mt-6">
           <Link href="/leistungen">
-            <span className="text-sm text-primary" data-testid="link-all-services">
+            <span className="inline-block text-sm text-primary" data-testid="link-all-services">
               Alle Leistungen im Detail ansehen
             </span>
           </Link>

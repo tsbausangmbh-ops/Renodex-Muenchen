@@ -464,3 +464,18 @@ body [data-testid="banner-digitale-erstberatung"] {
   --primary-border: hsl(357 97% 38%);
   background: linear-gradient(135deg, hsl(357 97% 44%) 0%, hsl(357 97% 44%) 55%, hsl(357 97% 34%) 100%);
 }
+
+/* 18.12.2026: Ein <a> um einen Knopf war als Zeile nur 19 px hoch; die Klickfläche folgt jetzt dem Knopf. */
+@layer base {
+  :where(a:has(> button)) { display: inline-block; }
+  :where(a:has(> button.w-full)) { display: block; }
+  @media (min-width: 640px) {
+    :where(a:has(> button.w-full.sm\:w-auto)) { display: inline-block; }
+  }
+  /* Textlink um einen span und Bezirks-Plaketten: Klickfläche mindestens 44 px. */
+  :where(a:has(> span.inline-block)) { display: inline-flex; align-items: center; min-height: 44px; }
+  :where(a > div.cursor-pointer.py-1\.5) { min-height: 44px; }
+}
+
+/* 18.12.2026: Orange als Textlink auf Grau (.bg-muted) erreichte nur 4,42:1; dunkleres Orange wie bei #faq. */
+:root:not(.dark) .bg-muted a .text-primary { color: hsl(15 79% 34%); }

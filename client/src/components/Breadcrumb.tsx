@@ -38,14 +38,13 @@ export default function Breadcrumb({ items, className = "", dark = false }: Brea
                 <ChevronRight className={`w-3 h-3 ${chevronClass}`} aria-hidden="true" />
               )}
               {item.href && index < allItems.length - 1 ? (
-                <Link href={item.href}>
-                  <span 
-                    className={linkClass}
-                    data-testid={`breadcrumb-link-${index}`}
-                  >
-                    {index === 0 && <Home className="w-3 h-3" aria-hidden="true" />}
-                    {item.label}
-                  </span>
+                <Link
+                  href={item.href}
+                  className={`${linkClass} inline-flex min-h-[44px]`}
+                  data-testid={`breadcrumb-link-${index}`}
+                >
+                  {index === 0 && <Home className="w-3 h-3" aria-hidden="true" />}
+                  {item.label}
                 </Link>
               ) : (
                 <span 

@@ -24,11 +24,11 @@ export default function BackButton() {
   };
 
   return (
-    <div className="max-w-7xl mx-auto px-4 pt-1 -mb-2">
+    <div className="max-w-7xl mx-auto px-4 -mb-2">
       <Button 
         size="sm" 
         onClick={handleBack}
-        className="gap-1.5"
+        className="gap-1.5 mt-1"
         data-testid="button-back"
       >
         <ArrowLeft className="w-4 h-4" />

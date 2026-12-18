@@ -44,7 +44,7 @@ export default function HeroSection({ onRequestQuote }: HeroSectionProps) {
             </div>
             <p className="mt-4 text-base text-white/85">
               Lieber per E-Mail?{" "}
-              <a href="mailto:info@renodex.de" className="inline-flex items-center gap-1.5 underline underline-offset-4 hover:text-white" data-testid="link-hero-email">
+              <a href="mailto:info@renodex.de" className="inline-flex items-center gap-1.5 min-h-11 underline underline-offset-4 hover:text-white" data-testid="link-hero-email">
                 <Mail className="w-4 h-4" aria-hidden="true" />
                 info@renodex.de
               </a>
