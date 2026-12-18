@@ -1,0 +1,118 @@
+// Nr. 3003 (18.12.2026): jede Seite aus der Sitemap liefert den gerenderten Seitentext schon im HTML, auch ohne Bot-Kennung.
+// Der Text stammt vom eigenen Prerender und steht in #root; React ersetzt ihn beim Laden. Fällt der Prerender aus, bleibt alles wie bisher.
+import type { Express } from "express";
+
+const PRERENDER = process.env.START_TEXT_PRERENDER || "http://187.127.70.129:3033/render?url=";
+const ALLE_MS = 60 * 60 * 1000;
+
+// Inhalt von <div id="root">…</div>: [Anfang, Ende] oder null
+function rootBereich(html: string): [number, number] | null {
+  const a = html.indexOf('<div id="root"');
+  if (a < 0) return null;
+  const start = html.indexOf(">", a) + 1;
+  const re = /<script\b[\s\S]*?<\/script>|<!--[\s\S]*?-->|<(\/?)div\b[^>]*>/gi;
+  re.lastIndex = start;
+  let tiefe = 1;
+  let m: RegExpExecArray | null;
+  while ((m = re.exec(html))) {
+    if (m[1] === undefined) continue;
+    tiefe += m[1] ? -1 : 1;
+    if (!tiefe) return [start, m.index];
+  }
+  return null;
+}
+
+// Dialoge (Cookie-Banner) gehören nicht in den Vorab-Text, sie würden bei Wiederkehrern kurz aufblitzen.
+function ohneDialoge(h: string): string {
+  const auf = /<div\b[^>]*(?:role="(?:alert)?dialog"|class="[^"]*cookie[-_]?(?:banner|consent))[^>]*>/i;
+  let m: RegExpExecArray | null;
+  while ((m = auf.exec(h))) {
+    const re = /<(\/?)div\b[^>]*>/gi;
+    re.lastIndex = m.index + m[0].length;
+    let tiefe = 1;
+    let n: RegExpExecArray | null = null;
+    while (tiefe && (n = re.exec(h))) tiefe += n[1] ? -1 : 1;
+    if (tiefe || !n) break;
+    h = h.slice(0, m.index) + h.slice(re.lastIndex);
+  }
+  return h;
+}
+
+const textLaenge = (h: string) =>
+  h.replace(/<(script|style|noscript)\b[\s\S]*?<\/\1>/gi, " ").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim().length;
+
+export function mitStartText(shell: string, gerendert: string): string {
+  const ziel = rootBereich(shell);
+  const quelle = rootBereich(gerendert);
+  if (!ziel || !quelle) return shell;
+  const inhalt = ohneDialoge(gerendert.slice(quelle[0], quelle[1]).replace(/<script\b[\s\S]*?<\/script>/gi, ""));
+  if (!/<h1[\s>]/i.test(inhalt) || textLaenge(inhalt) <= textLaenge(shell.slice(ziel[0], ziel[1]))) return shell;
+  return shell.slice(0, ziel[0]) + inhalt + shell.slice(ziel[1]);
+}
+
+// Pfade der Website aus ihrer Sitemap (auch Sitemap-Index), ohne Schrägstrich am Ende
+export async function sitemapPfade(seite: string): Promise<string[]> {
+  const basis = seite.replace(/\/+$/, "");
+  const offen = [basis + "/sitemap.xml"];
+  const gesehen = new Set<string>();
+  const pfade = new Set<string>(["/"]);
+  while (offen.length && gesehen.size < 50) {
+    const u = offen.pop()!;
+    if (gesehen.has(u)) continue;
+    gesehen.add(u);
+    const xml = await (await fetch(u, { headers: { "User-Agent": "StartText/1.0" }, signal: AbortSignal.timeout(30000) })).text();
+    for (const m of Array.from(xml.matchAll(/<loc>\s*([^<]*?)\s*<\/loc>/g))) {
+      const z = new URL(m[1].replace(/&amp;/g, "&"));
+      if (z.pathname.endsWith(".xml")) offen.push(basis + z.pathname);
+      else pfade.add(schluessel(z.pathname));
+    }
+  }
+  return Array.from(pfade);
+}
+
+export function schluessel(pfad: string): string {
+  let p = pfad;
+  try { p = decodeURIComponent(pfad); } catch { /* bleibt roh */ }
+  return p.replace(/\/+$/, "") || "/";
+}
+
+// Gerenderter Inhalt einer Seite als <div id="root">…</div>
+export async function gerenderterInhalt(seite: string, pfad: string): Promise<string> {
+  const ziel = new URL(pfad, seite).href;
+  const r = await fetch(PRERENDER + encodeURIComponent(ziel), { headers: { "User-Agent": "StartText/1.0" }, signal: AbortSignal.timeout(60000) });
+  if (!r.ok) throw new Error("Status " + r.status);
+  const html = await r.text();
+  const b = rootBereich(html);
+  if (!b) throw new Error("kein root");
+  return '<div id="root">' + html.slice(b[0], b[1]) + "</div>";
+}
+
+export function startText(app: Express, seite: string): void {
+  const inhalte = new Map<string, string>(); // nur Sitemap-Pfade
+  const fuellen = async () => {
+    let fehler = 0;
+    try {
+      for (const pfad of await sitemapPfade(seite)) {
+        try {
+          inhalte.set(pfad, await gerenderterInhalt(seite, pfad));
+        } catch (e) {
+          fehler++;
+          console.error("[StartText]", seite, pfad, e);
+        }
+      }
+    } catch (e) {
+      console.error("[StartText]", seite, "Sitemap", e);
+    }
+    console.log("[StartText]", seite, inhalte.size, "Seiten mit Text,", fehler, "Fehler");
+    setTimeout(fuellen, inhalte.size && !fehler ? ALLE_MS : 5 * 60 * 1000).unref();
+  };
+  setTimeout(fuellen, 15000).unref();
+  app.use((req, res, next) => {
+    const inhalt = req.method === "GET" || req.method === "HEAD" ? inhalte.get(schluessel(req.path)) : undefined;
+    if (!inhalt) return next();
+    const senden = res.send.bind(res);
+    res.send = (body: any) =>
+      senden(typeof body === "string" && res.statusCode === 200 ? mitStartText(body, inhalt) : body);
+    next();
+  });
+}

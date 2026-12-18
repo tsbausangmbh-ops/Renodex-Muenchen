@@ -1,4 +1,5 @@
 import express, { type Request, Response, NextFunction } from "express";
+import { startText } from "./start-text";
 import { registerRoutes } from "./routes";
 import { serveStatic } from "./static";
 import { createServer } from "http";
@@ -7,6 +8,7 @@ import compression from "compression";
 import { isCrawler } from "./crawler";
 
 const app = express();
+startText(app, "https://renodex.de/");
 // www -> ohne www, dauerhaft (301). Steht bewusst hier im Repo und nicht in den
 // Traefik-Labels: Coolify erzeugt die Weiterleitung nur als 302 (permanent=false),
 // und eigene Labels fuehrten am 12.08.2026 zu HTTP 502. Hier ueberlebt die
