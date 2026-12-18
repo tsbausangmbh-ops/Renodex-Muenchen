@@ -65,6 +65,7 @@ export function StartLage({ onAnfragen }: { onAnfragen: Anfragen }) {
 }
 
 const BILD = "/images/optimized/";
+const srcSet = (name: string) => `${BILD}${name}-480.webp 480w, ${BILD}${name}-800.webp 800w, ${BILD}${name}.webp 1200w`;
 const leistungen = [
   { id: "sanitaer", titel: "Sanitär", text: "Leitungen, Armaturen, Wasserschaden: reparieren oder erneuern.", href: "/leistungen/sanitaer", bild: "sanitaer-wasserleitung-waschbecken", alt: "Installateur schließt Wasserleitungen unter einem Waschbecken an" },
   { id: "badsanierung", titel: "Badsanierung", text: "Vom Austausch einzelner Teile bis zum neuen Bad, auf Wunsch barrierefrei.", href: "/leistungen/badsanierung", bild: "badsanierung-armatur-montage-muenchen", alt: "Montage einer Armatur bei der Badsanierung" },
@@ -86,7 +87,7 @@ export function StartLeistungen({ onAnfragen }: { onAnfragen: Anfragen }) {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           {leistungen.map((l) => (
             <article key={l.id} className="flex flex-col bg-card text-foreground rounded-md overflow-hidden" data-testid={`leistung-${l.id}`}>
-              <img src={`${BILD}${l.bild}.webp`} alt={l.alt} className="w-full h-36 object-cover" loading="lazy" decoding="async" width={1200} height={655} />
+              <img src={`${BILD}${l.bild}.webp`} srcSet={srcSet(l.bild)} sizes="(min-width: 1280px) 300px, (min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw" alt={l.alt} className="w-full h-36 object-cover" loading="lazy" decoding="async" width={1200} height={655} />
               <div className="flex flex-col flex-1 p-4">
                 <h3 className="font-semibold text-lg mb-1">{l.titel}</h3>
                 <p className="text-muted-foreground text-sm leading-relaxed mb-3">{l.text}</p>
@@ -167,7 +168,7 @@ export function StartVertrauen() {
           </div>
         </div>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <img src={`${BILD}schluesseluebergabe-abnahme-sanierung.webp`} alt="Handschlag und Schlüsselübergabe bei der Abnahme einer sanierten Wohnung" className="w-full h-full max-h-72 object-cover rounded-md" loading="lazy" decoding="async" width={1200} height={655} />
+          <img src={`${BILD}schluesseluebergabe-abnahme-sanierung.webp`} srcSet={srcSet("schluesseluebergabe-abnahme-sanierung")} sizes="(min-width: 1280px) 612px, (min-width: 768px) 50vw, 100vw" alt="Handschlag und Schlüsselübergabe bei der Abnahme einer sanierten Wohnung" className="w-full h-full max-h-72 object-cover rounded-md" loading="lazy" decoding="async" width={1200} height={655} />
           <div id="einsatzgebiet">
             <h3 className="font-semibold text-lg mb-2">Einsatzgebiet München</h3>
             <p className="text-white/80 text-sm leading-relaxed mb-3">Im Umkreis von 5 km um München koordinieren wir Ihr Vorhaben vor Ort.</p>

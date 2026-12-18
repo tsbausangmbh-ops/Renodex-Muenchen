@@ -447,6 +447,9 @@ body.start-3f .bg-\[\#1a1a1a\] {
   background-image: linear-gradient(135deg, hsl(210 10% 22%) 0%, hsl(210 10% 14%) 35%, hsl(210 10% 9%) 70%, hsl(210 10% 18%) 100%);
 }
 body.start-3f header .bg-white { background-color: hsl(210 14% 93%); }
+/* Rote Textlinks auf dem Hellgrau der FAQ-Sektion: 4,09:1 bis 4,37:1. Das dunklere Rot der Buttonkante erreicht AA. */
+body.start-3f #faq a.text-primary { color: hsl(357 97% 38%); }
+body.start-3f .skip-link { background: hsl(357 97% 44%); }
 body.start-3f footer .text-primary,
 body.start-3f footer [class*="214_80"] { color: hsl(210 14% 93%); }
 body.start-3f .text-muted-foreground { color: hsl(var(--muted-foreground)) !important; }

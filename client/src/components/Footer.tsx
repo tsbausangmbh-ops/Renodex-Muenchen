@@ -1,7 +1,7 @@
 import { FIRMA_ADRESSE } from "@shared/firma";
 import { Phone, Mail, MapPin, Clock } from "lucide-react";
 import { useLocation } from "wouter";
-const renodexLogo = "/renodex-logo-96.png";
+const renodexLogo = "/renodex-logo-56.png";
 
 /** Footer-Linkliste aller Hauptseiten (Ziel 918, interne Verlinkung). */
 const FOOTER_LEISTUNGEN = [
@@ -75,6 +75,7 @@ export default function Footer({ phoneNumber, ohneTelefon = false }: FooterProps
               <div className="h-8 w-10 rounded-md overflow-hidden bg-white flex items-center justify-center p-0.5">
                 <img
                   src={renodexLogo}
+                  srcSet={`${renodexLogo} 2x, /renodex-logo-96.png 3x`}
                   alt="Renodex Logo"
                   className="h-full w-full object-contain"
                   width="80"

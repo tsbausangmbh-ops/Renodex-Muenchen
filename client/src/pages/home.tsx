@@ -61,7 +61,7 @@ export default function Home() {
       type="button"
       aria-pressed={weg === wert}
       onClick={() => setWeg(wert)}
-      className={`min-h-11 rounded-md px-4 py-2 font-bold border-2 ${weg === wert ? "bg-primary border-primary text-white" : "border-white/40 text-white"}`}
+      className={`min-h-11 rounded-md px-4 py-2 text-sm font-bold border-2 ${weg === wert ? "bg-primary border-primary text-white" : "border-white/40 text-white"}`}
       data-testid={`button-weg-${wert}`}
     >
       {text}

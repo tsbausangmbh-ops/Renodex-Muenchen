@@ -149,7 +149,7 @@ export default function Weiterlesen({ seite, titel = "Weiterlesen", hintergrund 
               <li key={l.href}>
                 <Link
                   href={l.href}
-                  className="inline-flex items-center min-h-11 px-4 rounded-md border bg-background text-base font-medium text-primary hover:underline"
+                  className="inline-flex items-center min-h-11 px-4 rounded-md border text-base font-medium text-primary hover:underline"
                   data-testid={`link-weiterlesen-${l.href.split("/").pop() || "start"}`}
                 >
                   {l.text}

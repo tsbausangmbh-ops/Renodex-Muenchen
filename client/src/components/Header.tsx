@@ -192,7 +192,7 @@ export default function Header({ phoneNumber }: HeaderProps) {
             Digitale Erstberatung
           </span>
           <span className="hidden sm:inline text-white">·</span>
-          <span className="text-white text-xs sm:text-[13px]">
+          <span className="text-white text-sm">
             Bild, Video oder Sprachnachricht – ganz einfach per Handy, Tablet oder Desktop. Danach folgen Besichtigung und verbindliches Angebot.
           </span>
           <Link href="/kontakt#kontakt">
