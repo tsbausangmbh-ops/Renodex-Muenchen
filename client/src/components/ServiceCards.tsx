@@ -1,4 +1,5 @@
 import { Droplets, Flame, Home, Zap } from "lucide-react";
+import { bildsatz } from "@/lib/bildsatz";
 import { Link } from "wouter";
 import { Card, CardContent } from "@/components/ui/card";
 
@@ -50,6 +51,8 @@ export default function ServiceCards() {
         <div className="mb-10 rounded-md overflow-hidden">
           <img
             src="/images/optimized/handwerker-vier-gewerke-haussanierung-muenchen.webp"
+            srcSet={bildsatz("/images/optimized/handwerker-vier-gewerke-haussanierung-muenchen.webp")}
+            sizes="(min-width: 768px) 600px, 100vw"
             alt="Fliesenleger und Installateur arbeiten abgestimmt bei der Haussanierung"
             className="w-full h-auto aspect-[1200/655] object-cover"
             loading="lazy"

@@ -1,4 +1,5 @@
 import { useParams, Link } from "wouter";
+import { bildsatz } from "@/lib/bildsatz";
 import type { MouseEvent } from "react";
 import { Upload, CheckCircle2, ShieldCheck, Handshake } from "lucide-react";
 import KiBildHinweis from "@/components/KiBildHinweis";
@@ -146,6 +147,8 @@ export default function LeistungThemaPage() {
                 <div className="relative overflow-hidden rounded-md aspect-[4/3]">
                   <img
                     src={problemBild}
+                    srcSet={bildsatz(problemBild)}
+                    sizes="(min-width: 768px) 600px, 100vw"
                     alt={thema.problemBildAlt || (problemBildIstHero ? thema.heroImageAlt : `${thema.title} in München: typische Ausgangslage vor der Sanierung`)}
                     className="absolute inset-0 w-full h-full object-cover"
                     loading="lazy"
@@ -169,6 +172,8 @@ export default function LeistungThemaPage() {
                   <div className="relative overflow-hidden rounded-md aspect-[4/3] md:order-2">
                     <img
                       src={thema.loesungBild}
+                      srcSet={bildsatz(thema.loesungBild)}
+                      sizes="(min-width: 768px) 600px, 100vw"
                       alt={thema.loesungBildAlt || `${thema.title}: abgestimmte Ausführung durch Fachfirmen`}
                       className="absolute inset-0 w-full h-full object-cover"
                       loading="lazy"
@@ -221,6 +226,8 @@ export default function LeistungThemaPage() {
                     <div className="relative overflow-hidden rounded-md aspect-[16/9] md:sticky md:top-24">
                       <img
                         src={thema.sekundaerBild}
+                        srcSet={bildsatz(thema.sekundaerBild)}
+                        sizes="(min-width: 768px) 600px, 100vw"
                         alt={thema.sekundaerBildAlt || thema.title}
                         className="absolute inset-0 w-full h-full object-cover"
                         loading="lazy"
@@ -291,6 +298,8 @@ export default function LeistungThemaPage() {
                     <Card className="overflow-hidden relative">
                       <img
                         src={thema.bildVorher}
+                        srcSet={bildsatz(thema.bildVorher)}
+                        sizes="(min-width: 768px) 600px, 100vw"
                         alt={thema.bildVorherAlt || `${thema.title} vorher`}
                         className="w-full h-48 md:h-56 object-cover"
                         loading="lazy"
@@ -307,6 +316,8 @@ export default function LeistungThemaPage() {
                     <Card className="overflow-hidden relative">
                       <img
                         src={thema.bildNachher}
+                        srcSet={bildsatz(thema.bildNachher)}
+                        sizes="(min-width: 768px) 600px, 100vw"
                         alt={thema.bildNachherAlt || `${thema.title} nachher`}
                         className="w-full h-48 md:h-56 object-cover"
                         loading="lazy"
