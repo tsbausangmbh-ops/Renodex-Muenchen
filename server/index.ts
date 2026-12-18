@@ -96,6 +96,12 @@ app.use(async (req, res, next) => {
           return res.redirect(prerenderRes.status, ort);
         }
       }
+      // 18.12.2026 (Nr. 3003): 503 des Prerenders an den Bot weitergeben, statt die leere App-Huelle mit 200 zu liefern.
+      if (prerenderRes.status === 503) {
+        res.setHeader("Retry-After", prerenderRes.headers.get("retry-after") || "900");
+        res.setHeader("Cache-Control", "no-store, max-age=0");
+        return res.status(503).end();
+      }
       if (prerenderRes.ok || prerenderRes.status === 404) {
         const html = await prerenderRes.text();
         if (html.length > 1000) {
