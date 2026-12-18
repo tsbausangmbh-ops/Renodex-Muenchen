@@ -24,7 +24,7 @@ function rootBereich(html: string): [number, number] | null {
 
 // Dialoge (Cookie-Banner) gehören nicht in den Vorab-Text, sie würden bei Wiederkehrern kurz aufblitzen.
 function ohneDialoge(h: string): string {
-  const auf = /<div\b[^>]*(?:role="(?:alert)?dialog"|class="[^"]*cookie[-_]?(?:banner|consent))[^>]*>/i;
+  const auf = /<div\b[^>]*(?:role="(?:alert)?dialog"|class="[^"]*(?:cookie[-_]?(?:banner|consent)|\bfixed (?:inset-0|bottom-0)\b))[^>]*>/i;
   let m: RegExpExecArray | null;
   while ((m = auf.exec(h))) {
     const re = /<(\/?)div\b[^>]*>/gi;
@@ -88,15 +88,27 @@ export async function gerenderterInhalt(seite: string, pfad: string): Promise<st
 }
 
 export function startText(app: Express, seite: string): void {
-  const inhalte = new Map<string, string>(); // nur Sitemap-Pfade
+  const inhalte = new Map<string, string>(); // Sitemap-Pfade und intern verlinkte Seiten
   const fuellen = async () => {
     let fehler = 0;
     try {
-      for (const pfad of await sitemapPfade(seite)) {
+      const ausSitemap = await sitemapPfade(seite);
+      const offen = ausSitemap.slice();
+      const gesehen = new Set<string>(offen.map(schluessel));
+      for (let i = 0; i < offen.length && i < 800; i++) {
+        const pfad = offen[i];
         try {
-          inhalte.set(schluessel(pfad), await gerenderterInhalt(seite, pfad));
+          const inhalt = await gerenderterInhalt(seite, pfad);
+          inhalte.set(schluessel(pfad), inhalt);
+          // Verlinkte Seiten, die nicht in der Sitemap stehen (Impressum, AGB …), auch aufnehmen
+          for (const m of Array.from(inhalt.matchAll(/<a\b[^>]*\bhref="(\/(?!\/)[^"#?]*)/g))) {
+            const z = m[1];
+            if (/\.(jpe?g|png|webp|pdf|svg|xml|txt|ico)$/i.test(z) || /^\/api\//.test(z) || gesehen.has(schluessel(z))) continue;
+            gesehen.add(schluessel(z));
+            offen.push(z);
+          }
         } catch (e) {
-          fehler++;
+          if (i < ausSitemap.length) fehler++;
           console.error("[StartText]", seite, pfad, e);
         }
       }
