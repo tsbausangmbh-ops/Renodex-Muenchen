@@ -421,8 +421,8 @@ body.start-3f {
   --card-border: 210 10% 84%;
   --popover: 210 14% 97%;
   --popover-foreground: 210 10% 14%;
-  --primary: 357 97% 44%;
-  --primary-border: hsl(357 97% 38%);
+  --primary: 17.5 88.3% 40.4%;
+  --primary-border: hsl(15 79% 34%);
   --secondary: 210 10% 14%;
   --secondary-foreground: 210 14% 93%;
   --marine: 210 10% 14%;
@@ -433,11 +433,11 @@ body.start-3f {
   --accent: 210 14% 90%;
   --accent-foreground: 210 10% 14%;
   --input: 210 10% 72%;
-  --ring: 357 97% 44%;
-  --destructive: 357 97% 38%;
+  --ring: 17.5 88.3% 40.4%;
+  --destructive: 15 79% 34%;
 }
 body.start-3f .btn-glanz {
-  background: linear-gradient(135deg, hsl(var(--primary)) 0%, hsl(var(--primary)) 55%, hsl(357 97% 34%) 100%);
+  background: linear-gradient(135deg, hsl(var(--primary)) 0%, hsl(var(--primary)) 55%, hsl(15 79% 30%) 100%);
   background-color: hsl(var(--primary));
 }
 body.start-3f .anthrazit-glanz,
@@ -447,15 +447,15 @@ body.start-3f .bg-\[\#1a1a1a\] {
   background-image: linear-gradient(135deg, hsl(210 10% 22%) 0%, hsl(210 10% 14%) 35%, hsl(210 10% 9%) 70%, hsl(210 10% 18%) 100%);
 }
 body.start-3f header .bg-white { background-color: hsl(210 14% 93%); }
-/* Rote Textlinks auf dem Hellgrau der FAQ-Sektion: 4,09:1 bis 4,37:1. Das dunklere Rot der Buttonkante erreicht AA. */
-body.start-3f #faq a.text-primary { color: hsl(357 97% 38%); }
-body.start-3f .skip-link { background: hsl(357 97% 44%); }
+/* Textlinks auf dem Hellgrau der FAQ-Sektion im dunkleren Orange (AA). Signalfarbe Orange: Betreiber 18.12.2026. */
+body.start-3f #faq a.text-primary { color: hsl(15 79% 34%); }
+body.start-3f .skip-link { background: hsl(17.5 88.3% 40.4%); }
 body.start-3f footer .text-primary,
 body.start-3f footer [class*="214_80"] { color: hsl(210 14% 93%); }
 body.start-3f .text-muted-foreground { color: hsl(var(--muted-foreground)) !important; }
 body.start-3f .bg-zinc-900 .bg-card .text-muted-foreground { color: hsl(210 8% 30%) !important; }
-body.start-3f [class*="bg-green"] { background-color: hsl(210 14% 97%); border-color: hsl(357 97% 44%); }
-body.start-3f .bg-green-500 { background-color: hsl(357 97% 44%); }
+body.start-3f [class*="bg-green"] { background-color: hsl(210 14% 97%); border-color: hsl(17.5 88.3% 40.4%); }
+body.start-3f .bg-green-500 { background-color: hsl(17.5 88.3% 40.4%); }
 body.start-3f [class*="text-green"] { color: hsl(210 10% 14%); }
 
 /* Betreiber 13.12.2026: Erstberatungs-Banner auf allen Seiten in dem Rot mit Glanz der Startseite */
