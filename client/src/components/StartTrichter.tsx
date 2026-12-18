@@ -103,7 +103,7 @@ export function StartLeistungen({ onAnfragen }: { onAnfragen: Anfragen }) {
           <article className="flex flex-col justify-center rounded-md bg-primary text-white p-6" data-testid="leistung-unsicher">
             <h3 className="font-semibold text-lg mb-2">Nicht sicher, was Sie brauchen?</h3>
             <p className="text-sm leading-relaxed mb-4">Beschreiben Sie einfach das Problem. Die Zuordnung zum Gewerk übernehmen wir.</p>
-            <button type="button" onClick={() => onAnfragen()} className="min-h-11 rounded-md bg-muted text-foreground font-bold px-4" data-testid="button-leistung-unsicher">
+            <button type="button" onClick={() => onAnfragen()} className="min-h-11 rounded-md border-2 border-white text-white font-bold px-4" data-testid="button-leistung-unsicher">
               Problem schildern
             </button>
             <Link href="/leistungen/komplettsanierung" className="inline-flex items-center justify-center min-h-11 mt-1 text-sm underline underline-offset-4">
