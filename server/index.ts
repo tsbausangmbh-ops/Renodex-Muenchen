@@ -82,7 +82,7 @@ app.use(async (req, res, next) => {
       // 18.10.2026 (Ziel 920, Muster Ziel 912): `redirect: "manual"`. fetch() folgte bisher
       // der 301 des Prerenders und lieferte die Zielseite mit 200 unter der alten Adresse aus.
       // Browser bekamen 301, Googlebot 200. Jetzt geht jede Weiterleitung samt Ziel an den Bot.
-      const prerenderRes = await fetch(prerenderUrl, { signal: controller.signal, redirect: "manual" });
+      const prerenderRes = await fetch(prerenderUrl, { headers: { "user-agent": req.get("user-agent") || "" }, signal: controller.signal, redirect: "manual" });
       clearTimeout(timeout);
       if (prerenderRes.status >= 300 && prerenderRes.status < 400) {
         const ziel = prerenderRes.headers.get("location");
