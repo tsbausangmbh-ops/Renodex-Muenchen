@@ -10,7 +10,7 @@ const crawlerUserAgents = [
   'googlebot', 'googlebot-image', 'googlebot-news', 'googlebot-video',
   'google-inspectiontool', 'adsbot-google', 'adsbot-google-mobile', 'apis-google',
   'mediapartners-google', 'storebot-google', 'google-extended', 'googleother',
-  'bingbot', 'bingpreview', 'msnbot', 'adidxbot',
+  'bingbot', 'adsbot-google', 'adidxbot', 'petalbot', 'deepseekbot', 'grokbot', 'diffbot', 'bot/', 'crawler', 'spider', 'bingpreview', 'msnbot', 'adidxbot',
   'duckduckbot', 'baiduspider', 'yandexbot', 'sogou',
   'seznambot', 'petalbot', 'coccocbot', 'gptbot',
   'chatgpt-user', 'oai-searchbot', 'claudebot', 'claude-web',
