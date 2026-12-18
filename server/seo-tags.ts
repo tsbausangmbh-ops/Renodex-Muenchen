@@ -3,6 +3,7 @@ import { getContentForPath, generateSSRContent } from "./seo-content";
 import { LEISTUNGEN_THEMEN } from "../client/src/content/leistungenThemen.js";
 import { mainPagesKeywords } from "../client/src/content/mainPages.js";
 import { districts as clientDistricts } from "../client/src/content/districts.js";
+import { META } from "../client/src/content/metaSeo.js";
 
 // ============================================
 // SCHEMA.ORG STRUCTURED DATA FOR SSR
@@ -873,6 +874,12 @@ function getDistrictSEO(slug: string): PageSEO | null {
 }
 
 export function getSEOForPath(path: string): PageSEO | null {
+  const seo = seoOhneMeta(path);
+  const m = META[path];
+  return seo && m ? { ...seo, title: m[0], description: m[1] } : seo;
+}
+
+function seoOhneMeta(path: string): PageSEO | null {
   const cleanPath = path.split("?")[0].split("#")[0];
   
   if (mainPages[cleanPath]) {

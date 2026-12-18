@@ -1,5 +1,6 @@
 import { FIRMA } from "@shared/firma";
 import { useEffect } from "react";
+import { META } from "@/content/metaSeo";
 
 interface SEOProps {
   title: string;
@@ -191,7 +192,9 @@ function generateDistrictSchema(districtData: { name: string; slug: string; main
   };
 }
 
-export function useSEO({ title, description, canonical, noindex, keywords, geoRegion, geoPlacename, schemaType, districtData }: SEOProps) {
+export function useSEO(eingabe: SEOProps) {
+  const m = typeof window !== "undefined" ? META[window.location.pathname] : undefined;
+  const { title, description, canonical, noindex, keywords, geoRegion, geoPlacename, schemaType, districtData } = m ? { ...eingabe, title: m[0], description: m[1] } : eingabe;
   useEffect(() => {
     document.title = title;
     
