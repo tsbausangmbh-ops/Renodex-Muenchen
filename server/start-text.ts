@@ -77,50 +77,82 @@ export function schluessel(pfad: string): string {
 }
 
 // Gerenderter Inhalt einer Seite als <div id="root">…</div>
-export async function gerenderterInhalt(seite: string, pfad: string): Promise<string> {
+export async function gerenderterInhalt(seite: string, pfad: string, warten = 60000): Promise<string> {
   const ziel = new URL(pfad, seite).href;
-  const r = await fetch(PRERENDER + encodeURIComponent(ziel), { headers: { "User-Agent": "StartText/1.0" }, signal: AbortSignal.timeout(60000) });
+  const r = await fetch(PRERENDER + encodeURIComponent(ziel), { headers: { "User-Agent": "StartText/1.0" }, signal: AbortSignal.timeout(warten) });
   if (!r.ok) throw new Error("Status " + r.status);
   const html = await r.text();
   const b = rootBereich(html);
   if (!b) throw new Error("kein root");
+  // Ohne H1 ist die Seite nicht fertig gerendert (z. B. Prerender arbeitet sie gerade): später erneut holen
+  if (!/<h1[\s>]/i.test(html.slice(b[0], b[1]))) throw new Error("ohne H1");
   return '<div id="root">' + html.slice(b[0], b[1]) + "</div>";
 }
 
 export function startText(app: Express, seite: string): void {
   const inhalte = new Map<string, string>(); // Sitemap-Pfade und intern verlinkte Seiten
+  const bekannt = new Set<string>(); // alle Pfade, auch die noch nicht geladenen
   const fuellen = async () => {
     let fehler = 0;
     try {
       const ausSitemap = await sitemapPfade(seite);
       const offen = ausSitemap.slice();
       const gesehen = new Set<string>(offen.map(schluessel));
-      for (let i = 0; i < offen.length && i < 800; i++) {
-        const pfad = offen[i];
-        try {
-          const inhalt = await gerenderterInhalt(seite, pfad);
-          inhalte.set(schluessel(pfad), inhalt);
-          // Verlinkte Seiten, die nicht in der Sitemap stehen (Impressum, AGB …), auch aufnehmen
-          for (const m of Array.from(inhalt.matchAll(/<a\b[^>]*\bhref="(\/(?!\/)[^"#?]*)/g))) {
-            const z = m[1];
-            if (/\.(jpe?g|png|webp|pdf|svg|xml|txt|ico)$/i.test(z) || /^\/api\//.test(z) || gesehen.has(schluessel(z))) continue;
-            gesehen.add(schluessel(z));
-            offen.push(z);
+      gesehen.forEach((k) => bekannt.add(k));
+      // vier Abrufe gleichzeitig; verlinkte Seiten kommen hinten an die Liste
+      let naechste = 0;
+      let laufend = 0;
+      await new Promise<void>((fertig) => {
+        const weiter = () => {
+          while (laufend < 4 && naechste < offen.length && naechste < 800) {
+            const i = naechste++;
+            const pfad = offen[i];
+            laufend++;
+            gerenderterInhalt(seite, pfad)
+              .then((inhalt) => {
+                inhalte.set(schluessel(pfad), inhalt);
+                // Verlinkte Seiten, die nicht in der Sitemap stehen (Impressum, AGB …), auch aufnehmen
+                for (const m of Array.from(inhalt.matchAll(/<a\b[^>]*\bhref="(\/(?!\/)[^"#?]*)/g))) {
+                  const z = m[1];
+                  if (/\.(jpe?g|png|webp|pdf|svg|xml|txt|ico)$/i.test(z) || /^\/api\//.test(z) || gesehen.has(schluessel(z))) continue;
+                  gesehen.add(schluessel(z));
+                  bekannt.add(schluessel(z));
+                  offen.push(z);
+                }
+              })
+              .catch((e) => {
+                fehler++;
+                console.error("[StartText]", seite, pfad, e);
+              })
+              .finally(() => {
+                laufend--;
+                weiter();
+              });
           }
-        } catch (e) {
-          if (i < ausSitemap.length) fehler++;
-          console.error("[StartText]", seite, pfad, e);
-        }
-      }
+          if (!laufend) fertig();
+        };
+        weiter();
+      });
     } catch (e) {
       console.error("[StartText]", seite, "Sitemap", e);
     }
     console.log("[StartText]", seite, inhalte.size, "Seiten mit Text,", fehler, "Fehler");
     setTimeout(fuellen, inhalte.size && !fehler ? ALLE_MS : 5 * 60 * 1000).unref();
   };
-  setTimeout(fuellen, 15000).unref();
-  app.use((req, res, next) => {
-    const inhalt = req.method === "GET" || req.method === "HEAD" ? inhalte.get(schluessel(req.path)) : undefined;
+  setTimeout(fuellen, 3000).unref();
+  app.use(async (req, res, next) => {
+    if (req.method !== "GET" && req.method !== "HEAD") return next();
+    const k = schluessel(req.path);
+    let inhalt = inhalte.get(k);
+    // Noch nicht geladen (kurz nach dem Neustart): jetzt holen. Der Prerender selbst ist ausgenommen.
+    if (!inhalt && bekannt.has(k) && !/Prerender|StartText/i.test(String(req.headers["user-agent"] || ""))) {
+      try {
+        inhalt = await gerenderterInhalt(seite, req.path, 5000);
+        inhalte.set(k, inhalt);
+      } catch (e) {
+        console.error("[StartText]", seite, req.path, e);
+      }
+    }
     if (!inhalt) return next();
     const senden = res.send.bind(res);
     res.send = (body: any) =>
